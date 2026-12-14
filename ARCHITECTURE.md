@@ -41,6 +41,8 @@ Serve the game and dashboard under one origin so the parent view can read the sa
 
 ## One playthrough
 
+The private breakfast preview implements a bounded version of the planner. As a returning learner starts discovery, the browser sends independent and support counts for apple, banana and milk, each capped at three. The server allows Nova Lite to choose the first Find It target from the least independently practiced words. The browser checks the selection against the same eligibility rule and retains the remaining foods. It starts with its local choice if the response has not arrived by the transition. Audio, pictures, difficulty thresholds and scoring still resolve through the breakfast catalog and learning rules.
+
 1. On the first gesture load the approved episode manifest and a short fallback scene. Open the local profile or validate a registered family session.
 2. Request the next scene with the active branch, eligible concepts and compact evidence bands. The server intersects these with its trusted catalog and policy. The planner may select only a compatible plan. Validate before returning IDs.
 3. Load illustration and narration assets by manifest ID. Preload the next likely branches. Keep taps and feedback independent of model latency. A timeout or rejected plan uses an approved default.
@@ -49,6 +51,10 @@ Serve the game and dashboard under one origin so the parent view can read the sa
 6. Restore the last completed checkpoint on interruption. If an in-flight request fails, retain the pending event ID and retry safely when connected. The dashboard reads the relevant adapter and reports only confirmed results.
 
 ## Proposed API contracts
+
+Feed Me prefetches a separate plan after Find It updates the learner's progress. Both sides validate a difficulty for each of the three foods. Zero independent successes permit two pictures, one or two permit up to three with Spanish framing, and three or more also permit the approved English question. The learner chooses the serving order. The browser checkpoints the selected difficulties with that branch, using a local plan if inference is unavailable or late. Both planning endpoints share the private preview's call allowance.
+
+Memorama uses `POST /v1/episodes/memory-plan` with the same capped word evidence. An independent success on at least two foods permits a three-pair board. The response contains only the pair count or fallback. A two-pair board is available immediately, and any later selection is ignored once a card has been flipped. The round stays in memory, respects the family timer, and leaves the breakfast checkpoint and listening scores intact. All three planners share the call allowance.
 
 | Operation | Minimum request | Response and constraints |
 | --- | --- | --- |

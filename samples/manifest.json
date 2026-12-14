@@ -1,0 +1,17 @@
+{
+  "luna": {
+    "line": "\u00a1Hola! Soy Luna. \u00bfJugamos? Manzana en ingl\u00e9s se dice [apple]. Repite conmigo\u2026 [Apple]. [Banana]. [Milk].",
+    "request": "4be29611fd571ac346d9accbd8ea77c43657e67816ae2cb7ac27e4404f887785",
+    "sha256": "d21df6df61eea6eb0e73974cd0ed9a32914d75b7f35ac419c2a88d661ca06d4f"
+  },
+  "momo": {
+    "line": "\u00a1Hola! Soy Momo. \u00bfJugamos? Manzana en ingl\u00e9s se dice [apple]. Repite conmigo\u2026 [Apple]. [Banana]. [Milk].",
+    "request": "616086c0d5f80f51d14a7bcaab28da0f085489ea6d7be46fd8e14c6a031b04d3",
+    "sha256": "da6a69817a6886479e3db462852fbf804eea452a6f38602094ee251f57a2e5b0"
+  },
+  "pipo": {
+    "line": "\u00a1Hola! Soy Pipo. \u00bfJugamos? Manzana en ingl\u00e9s se dice [apple]. Repite conmigo\u2026 [Apple]. [Banana]. [Milk].",
+    "request": "42eb2230964b2fb298fa1ec551cca3805831535788c78b51b074976719a29a2e",
+    "sha256": "2be61d1072e62294c62197f7e64be926f27202c97e842e034ba0fae100af2f58"
+  }
+}

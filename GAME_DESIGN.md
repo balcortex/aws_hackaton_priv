@@ -44,7 +44,7 @@ Every activity accepts approved target IDs, compatible artwork and audio, availa
 | --- | --- | --- |
 | Find It | Hear an instruction and touch a matching object. | Shuffle positions and avoid highlighting the answer before an independent attempt. |
 | Feed Me | Select a requested item and offer it to the pet. | Support tap as well as drag. Count the choice once. |
-| Memory Match | Flip a picture card and pair it with a card that plays the corresponding word. Start at two pairs and grow to six. | Allow unlimited replay. A match by position alone counts as practice. |
+| Memory Match | Tap the paired-cards icon at home. Flip cards in opposite columns to match pictures. The star column speaks Spanish and the speaker column speaks English. Start with two pairs. The breakfast catalog supports three pairs after independent practice on at least two foods. Six pairs remains a goal for the expanded catalog. | Allow unlimited replay within family play limits. Matches count as practice without changing word mastery. |
 | Color Magic | Pick a spoken color to paint part of a picture. | Distinguish free painting from a request. Offer accessible alternatives to color-only cues. |
 | Repeat After Me | Listen, imitate, replay, or move on. | Never change comprehension or progression based on speech recognition. |
 | Where Does It Go? | Pick an object and tap its destination, or drag it there. | Score only the target the spoken prompt actually tests. Support easy correction. |

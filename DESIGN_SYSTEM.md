@@ -21,6 +21,10 @@ Use shape, motion or a symbol alongside color. Set readable dark text on light s
 
 ## Portrait composition
 
+Design for a three-year-old who cannot read. Use illustrated prompts and spoken Spanish by default. Keep child actions recognizable by their pictures, position and tap demonstrations. Use a stationary hand when motion is reduced. Preserve Spanish accessible names and the live region. Families may turn synchronized captions on from the parent panel.
+
+In a listening trial, show a neutral magnifying glass or plate while Pipo asks. A picture of the target is an answer-revealing hint. Show it immediately in silent play and record assisted practice, including when sound is restored before the answer.
+
 Design around 9:16. Fit to available height and width, respect safe areas and keep controls within reach. On desktop, center the stage with quiet margins. Avoid letterboxing the parent dashboard. Never require rotation.
 
 | Screen | Composition |
@@ -44,7 +48,9 @@ Anchor home and audio controls consistently. Keep replay accessible. Show the mi
 
 Provide idle, speaking, listening, thinking, excited, celebrating, encouraging, sleeping and surprised states. Name SVG parts consistently for eyes, eyelids, mouth shapes, ears, paws, tail and accessories. Animate with GSAP timelines coordinated by the PixiJS scene. Stop timelines and audio on scene exit. Favor a blink or a gesture over constant movement. Support reduced motion and avoid flashing.
 
-Keep one voice identity per companion across both languages. Audition bilingual phrases and isolated English words before approval. Use [Polly language tags](https://docs.aws.amazon.com/polly/latest/dg/bilingual-voices.html) as a candidate. Accent quality needs human review. No voice IDs are selected yet.
+Keep one voice identity per companion across both languages. The prototype uses standard Polly voices with [English language tags](https://docs.aws.amazon.com/polly/latest/dg/lang-tag.html). Audition [Mia for Pipo](samples/pipo.mp3), [Lupe for Luna](samples/luna.mp3) and [Enrique for Momo](samples/momo.mp3). Review accent, bilingual phrases and isolated English words with a fluent speaker before release. Momo's current voice uses Spanish from Spain.
+
+Pipo's base voice uses Mia at +37% pitch, 95% speed and a [vocal tract length adjustment](https://docs.aws.amazon.com/polly/latest/dg/vocaltractlength-tag.html) of −10% in both languages. Follow the [eight performance profiles](VOICE.md#pipos-eight-profiles) for scene-specific delivery. Keep praise and the next prompt in separate clips. Use [word and mouth timing](VOICE.md#how-playback-works) to reinforce learning without revealing answers in a trial.
 
 Use separate Howler.js channels for narration, vocabulary models, music and effects. Lower music during speech and silence it during pronunciation and capture. Pause other playback before recording. Avoid simultaneous instructions. Match mouth motion to clip timing, return to idle on interruption and replay the current prompt on demand. Respect parent settings for captions, narration, effects and music.
 

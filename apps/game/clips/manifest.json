@@ -1,0 +1,212 @@
+{
+  "apple": {
+    "line": "Manzana.",
+    "request": "7267fe02411b2c6c83cdeb56ec9131ab1c2acb53cbe306a8d648eba689cb8742",
+    "sha256": "a4efafb68986b2b65cff233b22effb1a57987c7d276c7dbe0fe5c0d46ba7e06f"
+  },
+  "ball": {
+    "line": "Pelota.",
+    "request": "5db040c40cbc1bc2956aac23695c0dc15e3dbf1ce8cc47b3332d986a81dcff4d",
+    "sha256": "b87010d75a6bb20230682434049f0042f2bc0c09a52a1dd781b0882578e85655"
+  },
+  "balloon": {
+    "line": "Globo.",
+    "request": "7fdea7d34f97ee61fa1046d0b9a009340d7d2623331ae147891a9f0ad91e4b86",
+    "sha256": "44212aca97d7ba9ed22e41e605681e9c15fe685a1e796d29610ba639c543fd22"
+  },
+  "banana": {
+    "line": "Pl\u00e1tano.",
+    "request": "ffe463c86e7a49367c35ef0535e07c8dda15cb618de776b3ddc521327117df67",
+    "sha256": "b61d041b7b3e4b5d31c3801feedc86a73802e1186f5a852075b65e7d9082536a"
+  },
+  "bear": {
+    "line": "Osito.",
+    "request": "458590f41bec5a3325f9cf26f7ffee3e0be96377537438596c74f8fc049b7e8c",
+    "sha256": "6c6723396c3ade0d73cce9cd933af1d5148ce531ffca77cade7d89d57b8a0933"
+  },
+  "branch": {
+    "line": "\u00a1Tengo hambre! \u00bfQu\u00e9 probamos primero?",
+    "request": "0b1264e58537555a3adc1cb3ef7bf3780ba0cc281c5f9fb97dd5969ee5f7741d",
+    "sha256": "9ccc621c033801b81edb6207e3e4235aa1430fa3e177baa85a441a18ff9f9172"
+  },
+  "clue-apple": {
+    "line": "Busca la manzana. Es roja.",
+    "request": "f1aa264fe241d42a9be2282c386af2e738733ddb556ec817a1a70e4979fe0a08",
+    "sha256": "d078591b87c059db7064897617d7b830dd373d7f7fe9ccd636e42cc41c9301c9"
+  },
+  "clue-banana": {
+    "line": "Busca el pl\u00e1tano. Es amarillo.",
+    "request": "8ccc605de01c78188e175178f8226b9a8ae6d216c507626fccd43c67499279a0",
+    "sha256": "79ebedfd1f4c050600e0fc3c4a89924b631db6d0a78874a1e8111ff2a93bba6a"
+  },
+  "clue-milk": {
+    "line": "Busca la leche. Est\u00e1 en la caja.",
+    "request": "fcd9e9f17d2a6a442904b95f765416736fa2542fd7ff168006323e8ccfba2ec1",
+    "sha256": "1f30d4bf381d2857da206382153b35cc72598c83131159e589bf5e8e8ca997f9"
+  },
+  "discover-apple": {
+    "line": "Manzana en ingl\u00e9s se dice [apple].",
+    "request": "23a762e6d4719cdc144bf3c693533ab229292acca80c6e90a6a6be93f684fadd",
+    "sha256": "6edee120e11988b64c8074887b2e348f5bc6b109b6a4e6aadf3fc246abdea085"
+  },
+  "discover-banana": {
+    "line": "Pl\u00e1tano en ingl\u00e9s se dice [banana].",
+    "request": "7b866c2d2c85236d4f7be807cac0c6cc62ff5667d4707f38e65c94cc6c5507e7",
+    "sha256": "f6daf2c366fe2a7de95a065a1b0d70ee32d76bfcc36ada4a087706352a784415"
+  },
+  "discover-milk": {
+    "line": "Leche en ingl\u00e9s se dice [milk].",
+    "request": "dc67d47c0c9891eec82a2368e8633bfe7ca62d89a589ec7f40365a78a5e389d2",
+    "sha256": "45aefc4dedfa7f52c64645f89392e821a2881575f985fb5211e2ab4f9acbf800"
+  },
+  "en-feed-apple": {
+    "line": "[Can I have the apple?]",
+    "request": "1f18e818f31bf8eb6f51fae4d04e31b298ab4982997223b46fea78cd40b2972b",
+    "sha256": "22ee33804618016dda67d1214d7003a4720989ecd1b57c408455e4d45898a55e"
+  },
+  "en-feed-banana": {
+    "line": "[Can I have the banana?]",
+    "request": "dc535f6cb0de3700d41624fe435a1a2ef889d8d9aa9259cbbdd6c899cd87d39f",
+    "sha256": "626d9773549b0a9fd89f6279bc52d6c5a5ee54b12b46370a02b36fdb0806e64d"
+  },
+  "en-feed-milk": {
+    "line": "[Can I have the milk?]",
+    "request": "dbacfbfba3d9fb050938bae1afe7d1b242926328c8c5cd344203f046c29b4cfc",
+    "sha256": "587c52104ca297260bfde203753acc6d47f1abb29745c8cfeac6d0650b1fa2d9"
+  },
+  "en-find-apple": {
+    "line": "[Find the apple!]",
+    "request": "97515320bc60d72e970b1420a59fb0b66ffed8494a607565723eab337b65bd46",
+    "sha256": "c78971bfb955e2209a64fab323d973afe08606d125282cb4be77fb3cd1cd2b79"
+  },
+  "en-find-banana": {
+    "line": "[Find the banana!]",
+    "request": "b4f29707055a50542a04ff12e2dd1a30c3fd1c6bf8804c45f8e1a3131a531aee",
+    "sha256": "78f2f5c1e8ab724bc0b74a8d6d2488f750b63b4511178ecdf6f9110ef6a81e2f"
+  },
+  "en-find-milk": {
+    "line": "[Find the milk!]",
+    "request": "065dc661b0ec5625cd83e1d78ed8bc9ba01510857f8c8450b8b338f08c1d89d3",
+    "sha256": "1dba613230e8cf6e7da13cfd08aa9407ad5ca6bd6fd5ca0bdd64c37e7ffd84b4"
+  },
+  "feed-apple": {
+    "line": "\u00bfMe das la [apple]?",
+    "request": "786b649cd5eed0ebdfc34a2b45cc2fc7ea61b8dc35c28c4a8935e1943e184e0a",
+    "sha256": "e04d651fcb5bbe580bce0c8f7cece58cbe220c98b5a48d781d941253f821b529"
+  },
+  "feed-banana": {
+    "line": "\u00bfMe das el [banana]?",
+    "request": "92f2a83eade3e5845e3b24d0e7d4384c52dfae19eacffd8048bddf7e1f8e3f27",
+    "sha256": "f6b9d92bb6c6e41fb67f3e4572b9d1907bf90aa707867e4d2e0e064dcbf835c6"
+  },
+  "feed-milk": {
+    "line": "\u00bfMe das la [milk]?",
+    "request": "30284fa03fba0be66e56a0fac8f8a4cb332944ae511f35a4e3d4b317bf4d43e6",
+    "sha256": "fc311268f9e7bccd42f03820ff2312e53814fd2796a3571ff783a803be7fb6c1"
+  },
+  "find-apple": {
+    "line": "\u00bfD\u00f3nde est\u00e1 la [apple]?",
+    "request": "749499a7f80c66958fa62b65d7724e21c8970d93aa401e94b45c945f14c3d8cd",
+    "sha256": "5d9266b7881bcfd71b865c235601e2c934a81d8c68c485d6f5490cf117ea1b0f"
+  },
+  "find-banana": {
+    "line": "\u00bfD\u00f3nde est\u00e1 el [banana]?",
+    "request": "cb6e10d28be43a36cc82aa957bf39c61aaf5c94a429e328aab950247c8aa5840",
+    "sha256": "01ca4836cdb83a4bdcfc37c3cdb12a034431e02e3d873ecff79b03d8bc6ff25a"
+  },
+  "find-milk": {
+    "line": "\u00bfD\u00f3nde est\u00e1 la [milk]?",
+    "request": "ae6ba5301a1790a82890c7cbd4880e0c8f0a8fbc529bf7bde002d7314e54e894",
+    "sha256": "69f404812deba1891e9071f0760c89d6b040685dc6380d71efa2318a14ca4908"
+  },
+  "finish": {
+    "line": "\u00a1Lo logramos! \u00a1Qu\u00e9 rico desayuno!",
+    "request": "d0b60b180d710434d276af0f3b881b3c8b9b1717f34ac7e8558d4be4c6f88787",
+    "sha256": "1000dd58b49a96eba3fc4bdf41ede9b01991ed6de23564d046e1602ee7538015"
+  },
+  "gift": {
+    "line": "\u00a1Gracias! Elige un regalo para tu casa.",
+    "request": "4584e2d35b5f1f58601a685da1c85534cb17ddd81b3b23689a65577786a844e7",
+    "sha256": "3c18b49db1b19ffb9c38de784dae85e7aaf493a6f7b626be208b8de9b9f14f7f"
+  },
+  "hello": {
+    "line": "\u00a1Hola! Soy Pipo.",
+    "request": "0fefcd60ee0790b202b6ccab86b661a947b8bc7df154c461cce416f716163972",
+    "sha256": "67edfc5f4d9ef9e7cb2582ae92e686790a7bab042e5110dbec4c8aaabd0af0a1"
+  },
+  "help": {
+    "line": "\u00a1Vamos juntos!",
+    "request": "8ee95104d4a98a1b6819794cdd51c25ce50e8790cdffc61faee7877011436cbd",
+    "sha256": "b920c2499f404af1d7f4f28408380099ae659d7182275dccbd7fe7aed88fdd42"
+  },
+  "home": {
+    "line": "\u00a1Hola! Soy Pipo. \u00bfJugamos?",
+    "request": "800ca29cf11f5cf0510eb097e8acab7e495b8fb8207dd3567fcbcaa33fe592aa",
+    "sha256": "a6752371b84ae4b5240fb2740646a23c1ce89af33a215822eb690b8937de0987"
+  },
+  "milk": {
+    "line": "Leche.",
+    "request": "3af1d86e3205c87d4e0eaa6e24e63fe9d973d1127e467f0a913b4b0183c16531",
+    "sha256": "061612a36aede75cc45202d2637c160fb2dd868928c0f0b564abefdb5d211e2f"
+  },
+  "model": {
+    "line": "[Milk!]",
+    "request": "e4afa87de2e8d1691a240c2b1f44fcd87451e95ee80fa06550469409584e5f66",
+    "sha256": "a3c93be07fce7de28f9be332cb509ec556b069ee9d64b18090414096e319ade0"
+  },
+  "pause": {
+    "line": "\u00bfSeguimos jugando?",
+    "request": "a2ab16694131ac7118f4e7ce39427808ad48d77c0bc1ac81d263daeb16934515",
+    "sha256": "6f02c4f7f1d2847870eb714bbabae391705169b1ac87ee14886f874e19fb05f2"
+  },
+  "repeat": {
+    "line": "Repite conmigo\u2026 [milk]. \u00a1Cuando quieras!",
+    "request": "858de16bea7ade2a6c18e143f8e0d0d3006710e3ee5d2f71d78a0edf7e1955b4",
+    "sha256": "54e4a28e66adb01480fd1cf3f65466a89ab4be5035073f9d70f35c2db63abf96"
+  },
+  "rest": {
+    "line": "\u00a1Hora de descansar! Busca algo rojo en casa.",
+    "request": "cc8cbc4ac64684c5bc81dd8e3139778a37a9aad55bc37e75325225452bee1aa2",
+    "sha256": "852dd45d1a362a628e3c20698e984dbb7373bf0f129fddc9fe23baefde2df1f6"
+  },
+  "retry": {
+    "line": "Revisa tu conexi\u00f3n y vuelve a intentar.",
+    "request": "de840ed3abe98fbaf322beaf7be20c29d854e05db527187f3dfcc58447adc97b",
+    "sha256": "73e7c9efe5ade99131e95e14b1a85478a5744daa371e9afa70728f9af6d4c35b"
+  },
+  "show-apple": {
+    "line": "\u00a1Aqu\u00ed est\u00e1! Toca la manzana.",
+    "request": "dd8d81ab0ddabfafc96fdcfb0405d19ed5699861ea6d1c7cdf906a2baa14a915",
+    "sha256": "a9c3d8e5f71dd1512c9917bdfa50e23aa76f349137bfab79d43b12d7107435db"
+  },
+  "show-banana": {
+    "line": "\u00a1Aqu\u00ed est\u00e1! Toca el pl\u00e1tano.",
+    "request": "33e25f075ceba607e898ac0023906e89b0749188442cccf1c00583f98add80a6",
+    "sha256": "e9233665591357a1f32bd58ebc4d04de2113b9422b89ecf843ececd495cfee7c"
+  },
+  "show-milk": {
+    "line": "\u00a1Aqu\u00ed est\u00e1! Toca la leche.",
+    "request": "33e940b92dc4d15a2c514b46bb3b4f4c615078a309f540bbe52eb363278de65a",
+    "sha256": "8d4a9a0aa623062368b02d9349c8166a8e056fd4df1f9f3e0c133655524cd0f8"
+  },
+  "success": {
+    "line": "\u00a1Muy bien!",
+    "request": "c12da5fa0f74b5a84a24f96bcfbe41361f2339d15f7005cb8b66d4733e75ebad",
+    "sha256": "a4baecb315ac39ef95598435cd1b906c96b6de5a081a49b0dd9be8ede2c1aeff"
+  },
+  "train": {
+    "line": "Tren.",
+    "request": "1e11126a839253ce813e815bc05468ca0402bf1be70efbf0f6f89d3da73a48e9",
+    "sha256": "0a3058084816f579e048764dc9bc07a827a8188e170196ba1cad7145b5368044"
+  },
+  "tray": {
+    "line": "Desayuno.",
+    "request": "2eab0a620cbb5afbdeefa75c0e0916bf00926ba6774667d1e02ceb1af87b7b0a",
+    "sha256": "43235c3991812c2cd105b47efebb53380770436a92ba980766021602438c9271"
+  },
+  "wake": {
+    "line": "\u00a1Hoy es mi cumplea\u00f1os! \u00bfMe ayudas a preparar el desayuno?",
+    "request": "f3d246965be16b86eaf1059524c837ff6231093c0961057e5cbf34e4130b1b8f",
+    "sha256": "ba9c9b319d6f3753251479b2b3df5b194d278a878b45d5e333ebcfe2f820d849"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "pipalo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run apps",
+    "test:e2e": "playwright test",
+    "types": "python -m backend.schema > node_modules/pipalo.schema.json && openapi-typescript node_modules/pipalo.schema.json -o apps/game/api.d.ts"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "idb": "^8.0.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

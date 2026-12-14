@@ -6,11 +6,17 @@
 
 Start account preparation alongside the browser work. Keep every completed milestone demonstrable. Stabilize the submission candidate before adding optional scope.
 
-- [ ] Set up Vite, the TypeScript game, Python FastAPI, tests and shared API types. Start with mock providers and an approved breakfast catalog.
-- [ ] Build the portrait home, Pipo and one episode with a real branch. Implement Find It, Feed Me and Repeat After Me with modeled audio and a silent continue route.
-- [ ] Add Spanish guidance, approved English vocabulary, progressive assistance, replay, checkpoints and a reward that survives refresh. Implement the [evidence rules](LEARNING_ENGINE.md) with boundary tests.
-- [ ] Store guest progress on the device. Provide a protected Spanish parent summary, default time controls and local deletion. Keep microphone capture off until the authorized speech path is ready.
-- [ ] Prepare the AWS account and cost controls using the [setup guide](AWS_SETUP.md). Integrate live Bedrock selection, strict response validation and approved Polly clips. Demonstrate one genuine model decision and one safe fallback.
+- [x] Set up Vite, the TypeScript game, Python FastAPI, tests and shared API types with a fixed breakfast script.
+- [x] Build the portrait home, Pipo and one episode with a real branch. Implement Find It, Feed Me and Repeat After Me with narration and a silent continue route.
+- [x] Generate prototype Polly clips for Pipo's Breakfast, prepare three voice auditions and support browser speech fallback.
+- [x] Connect [Pipo's eight voice profiles](VOICE.md) and Polly speech marks to mouth shapes, gestures, captions and teaching cues.
+- [x] Add Pipo's [physical reactions](VOICE.md#pipos-movement) to home play, answers, eating, drinking and gifts. Verify that interrupting motion leaves scoring intact.
+- [x] Add Spanish guidance, English vocabulary, progressive assistance, replay, checkpoints and a reward that survives refresh. Implement the [evidence rules](LEARNING_ENGINE.md) with boundary tests.
+- [x] Store guest progress on the device. Provide a protected Spanish parent summary, default time controls and local deletion. Keep microphone capture off until the authorized speech path is ready.
+- [ ] Review the full script, word pronunciations, same-voice clips and activity timing before a child-facing release.
+- [x] Integrate live Bedrock selection for the first Find It target in the private preview. Validate the response and resolve it through the existing art and Polly catalog. Verify a genuine model decision with synthetic progress and exercise the fallback in tests.
+- [x] Adapt Feed Me difficulty with Bedrock and approved voice clips, using a local plan when needed.
+- [ ] Add shared rate and spending controls before enabling live planning in a public deployment. Follow the [AWS setup guide](AWS_SETUP.md).
 - [ ] Deploy an HTTPS build. Test with a clean browser, desktop mouse and a portrait phone. Keep an independent fixture-based demo available for presentation failures.
 - [ ] Prepare the separate public source snapshot, English README, online link and timed video. Update them if later features ship.
 
@@ -19,7 +25,8 @@ Start account preparation alongside the browser work. Keep every completed miles
 ## P1 · Target experience
 
 - [ ] Add Luna, Momo, their themes and three episodes per animal. Verify a word introduced by one pet appears at the right difficulty with another.
-- [ ] Add Memory Match, Color Magic and Where Does It Go? Publish reviewed vocabulary toward the 50–100 word target, matching art and audio across all six activities.
+- [x] Add Memorama for the three breakfast foods, with bilingual picture pairs and an adaptive board of two or three pairs.
+- [ ] Expand Memorama to six pairs as approved vocabulary grows. Add Color Magic and Where Does It Go? Publish reviewed vocabulary toward the 50–100 word target, matching art and audio across all six activities.
 - [ ] Introduce the growing tree, souvenirs, selectable rewards, interactive toys, pet care and customization.
 - [ ] Enable short Transcribe interactions after [voice and consent checks](AI_SAFETY.md). Verify guest and family parity, revocation, silence and recognition errors. Never require a spoken answer.
 - [ ] Add fictional Panda, Zorro and Tigre profiles, visibly labeled. Compare the same episode at different levels. Isolate reset and history from real profiles.

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv/
+.venv-lan/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+.aws/
+*.log
+test-results/
+playwright-report/
+*.tsbuildinfo

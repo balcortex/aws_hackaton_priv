@@ -11,7 +11,7 @@ Process each event once using an event ID and trial ID. Attach the activity, tar
 | Evidence | What counts |
 | --- | --- |
 | Exposure | Completed introduction or replay. No correct answer implied. |
-| Assisted success | Correct choice after a translation, demonstration, answer-revealing cue, elimination or earlier mistake in that trial. |
+| Assisted success | Correct choice after a translation, demonstration, picture match, answer-revealing cue, elimination or earlier mistake in that trial. Muting reveals the picture and marks the current trial as assisted even if sound is restored. |
 | Independent success | First correct choice on a fresh prompt among plausible alternatives, without assistance. The target is spoken in English. Spanish framing is fine if it gives away no answer. |
 | Miss | Wrong first choice. Schedule support. Never subtract a reward. |
 | Other | Skip, inactivity, speech, free play and story choices cannot contribute independent successes. |

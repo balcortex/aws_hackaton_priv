@@ -14,7 +14,7 @@ This is a prospective runbook. No account, credentials, service access, infrastr
 
 Install AWS CLI v2, Node.js, Python and the CDK v2 CLI following the [CDK prerequisites](https://docs.aws.amazon.com/cdk/v2/guide/getting-started.html). Use a Python virtual environment for the future infrastructure project. Keep local credential files outside the repository.
 
-Choose one named-profile flow. The proposed profile is `pipalo` and the candidate region is `us-east-1`.
+Use the named profile `pipalo` with the selected project Region `us-east-2`. In the new AWS experience, confirm it in AWS Settings under View all projects → Overview → Additional Info → Region. Run `aws login --region us-east-2 --profile pipalo` to sign in. The [Agent Toolkit setup guide](https://raw.githubusercontent.com/aws/agent-toolkit-for-aws/refs/heads/main/setup-instructions/setup.md) specifies `us-east-1` for toolkit configuration and catalog queries only. Keep the project's regional resources in `us-east-2`.
 
 - With an assigned [IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) account and permission set, run `aws configure sso --profile pipalo` followed by `aws sso login --profile pipalo`.
 - For a non-root console identity outside Identity Center, [AWS CLI login](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html) supports `aws login --profile pipalo` with CLI 2.32.0 or newer and the required sign-in policy. Confirm CDK and SDK compatibility with the chosen credentials.
@@ -37,9 +37,11 @@ aws configure get region --profile pipalo
 | Transcribe | Verify [supported languages and streaming features](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html) for the chosen locale, region and input format. Test a short adult sample, silence, refusal and an uncertain result before child use. |
 | Hosting and storage | Confirm Amplify hosting, HTTPS, API access from the intended origin and private S3 delivery. Check that no write credentials are included in the bundle. |
 
-Use the same AWS region where feasible. Review any cross-region routing explicitly. Confirm the exact provider settings in [AI safety](AI_SAFETY.md) before real family use. Keep [model invocation payload logging](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html) disabled. Test redaction on application and API logs too.
+Keep regional workloads and inference in the selected Region. Confirm the exact provider settings in [AI safety](AI_SAFETY.md) before real family use. Keep [model invocation payload logging](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html) disabled. Test redaction on application and API logs too.
 
 ## 4. Limit spending before public traffic
+
+The private breakfast preview can call Nova Lite through Bedrock Converse in `us-east-2` with the `pipalo` profile. Set `$env:PIPALO_BEDROCK = '1'` before starting a private preview to enable it. The default uses local planning. An enabled process allows up to 30 calls per launch across Find It, Feed Me and Memorama, including failures. Find It limits output to 32 tokens. Feed Me and Memorama allow 64. All three use short timeouts and disable SDK retries. Keep live planning disabled in public or multi-process builds until shared rate and spending controls are in place. Restarting the preview resets its local allowance.
 
 - Set bounded request sizes, model token caps, per-session quotas, a daily AI allowance and a project-wide switch for paid calls. Reserve estimated cost atomically before a request. Block paid calls if the allowance cannot be checked. Reconcile actual usage and include retries.
 - At US$5 check consumption, at US$10 reassess remaining usage, and at US$15 switch paid AI to prepared fallbacks unless the remaining budget has been verified. Aim to stay below US$20. Continue monitoring non-AI charges.
@@ -51,7 +53,7 @@ Use the same AWS region where feasible. Review any cross-region routing explicit
 These commands are a future PowerShell example. Run from the CDK application directory after its dependencies are installed. Confirm the returned account and region. Review the [bootstrap resources and permissions](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping-env.html) before creating them. Bootstrap only if the target environment needs it.
 
 ```powershell
-$Region = 'us-east-1'
+$Region = 'us-east-2'
 $Account = aws sts get-caller-identity --profile pipalo --query Account --output text
 if ($LASTEXITCODE -ne 0 -or $Account -notmatch '^\d{12}$') { throw 'Check the Pipalo account' }
 cdk bootstrap "aws://$Account/$Region" --profile pipalo
