@@ -1,5 +1,7 @@
 # Pipalo
 
+**Live demo (HTTPS):** https://d356rwb102czda.cloudfront.net
+
 Pipalo is a portrait browser game for Spanish-speaking preschoolers (ages 3–5) learning their first English words with Pipo the puppy. Opening the app goes straight to Pipo in his room — no reading or menus required.
 
 **What works right now:**
