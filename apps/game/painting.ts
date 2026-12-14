@@ -8,6 +8,13 @@ function joinLabels(labels: string[]) {
   return labels.slice(0, -1).join(", ") + " o " + labels[labels.length - 1];
 }
 
+function colorDrop(key: string) {
+  const drop = document.createElement("span");
+  drop.className = "swatch";
+  drop.style.backgroundColor = colors[key][1];
+  return drop;
+}
+
 function glyph(id: string, color?: string) {
   return roomPicture(id, color ? colors[color][1] : undefined);
 }
@@ -162,7 +169,11 @@ export function startPainting(
         .filter(Boolean)
         .join(" ");
       pipoEl?.setAttribute("data-mood", "happy");
-      if (enWord) void celebrateEnglish();
+      if (enWord)
+        void celebrateEnglish({
+          visual: from === "count" ? numberGlyph(amount!) : colorDrop(color!),
+          muted: muted(),
+        });
       const teach = enWord
         ? praisedEnglish(enWord)
         : from === "count"
@@ -238,7 +249,8 @@ export function startPainting(
           }
           if (color) finish("count", en);
           else {
-            if (en) void celebrateEnglish();
+            if (en)
+              void celebrateEnglish({ visual: numberGlyph(n), muted: muted() });
             const lead = en
               ? praisedEnglish(en)
               : praises[style] + inEnglish(numberLabels[n - 1], counts[n - 1]);
@@ -283,7 +295,8 @@ export function startPainting(
           color = key;
           if (amount) finish("paint", en);
           else {
-            if (en) void celebrateEnglish();
+            if (en)
+              void celebrateEnglish({ visual: colorDrop(key), muted: muted() });
             const lead = en
               ? praisedEnglish(en)
               : inEnglish(colors[key][0], key);
@@ -312,7 +325,8 @@ export function startPainting(
       for (const item of items.filter((value) => value !== excluded))
         option(nouns[item][1], glyph(item), (enWord) => {
           id = item;
-          if (enWord) void celebrateEnglish();
+          if (enWord)
+            void celebrateEnglish({ visual: glyph(id), muted: muted() });
           const intro = enWord
             ? praisedEnglish(enWord)
             : inEnglish(nouns[id][1], id);
@@ -329,7 +343,8 @@ export function startPainting(
         favorite(false);
         break;
       case "paint":
-        if (spokenEnglish) void celebrateEnglish();
+        if (spokenEnglish)
+          void celebrateEnglish({ visual: glyph(id), muted: muted() });
         paint(
           spokenEnglish
             ? praisedEnglish(spokenEnglish)
@@ -352,7 +367,11 @@ export function startPainting(
           { template: "like", item: id, style },
         );
         option("Sí", answerHead("yes"), (enWord) => {
-          if (enWord) void celebrateEnglish();
+          if (enWord)
+            void celebrateEnglish({
+              visual: answerHead("yes"),
+              muted: muted(),
+            });
           paint(
             (enWord ? praisedEnglish(enWord) + " " : "¡Qué rico! ") +
               inEnglish(name, id),
@@ -373,7 +392,11 @@ export function startPainting(
           { template: "wonder", item: id, color, style },
         );
         option("Sí", answerHead("yes"), (enWord) => {
-          if (enWord) void celebrateEnglish();
+          if (enWord)
+            void celebrateEnglish({
+              visual: answerHead("yes"),
+              muted: muted(),
+            });
           count(
             (enWord ? praisedEnglish(enWord) + " " : "¡Qué sorpresa! ") +
               "[" +

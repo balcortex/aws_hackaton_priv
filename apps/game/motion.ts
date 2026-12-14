@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { playVictorySound } from "./audio";
 import type { Food } from "./state";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -379,32 +380,43 @@ const fxColors = [
 function pipoDance(tl: Timeline, style: (typeof celebrations)[number]) {
   tl.set(".body-hop", { svgOrigin: "180 314" }, 0);
   if (style === "confetti") {
-    hop(tl, 42);
-    tl.to(".body-hop", { y: -32, scaleY: 1.04, duration: 0.22, ease: "power2.out" }, 0.92)
-      .to(".body-hop", { y: 0, scaleY: 0.94, scaleX: 1.06, duration: 0.2, ease: "power2.in" }, 1.14)
-      .to(".body-hop", { scaleX: 1, scaleY: 1, duration: 0.24, ease: "back.out(2)" }, 1.34);
-  } else if (style === "fireworks") {
-    tl.to(".body-hop", { scaleX: 1.08, scaleY: 0.88, duration: 0.16, ease: "power2.in" }, 0)
-      .to(".body-hop", { y: -56, scaleX: 0.96, scaleY: 1.08, duration: 0.3, ease: "power2.out" }, 0.16)
-      .to(".body-hop", { y: 0, scaleX: 1.07, scaleY: 0.9, duration: 0.28, ease: "power2.in" }, 0.46)
-      .to(".body-hop", { scaleX: 1, scaleY: 1, duration: 0.25, ease: "back.out(2.2)" }, 0.74)
-      .to(".nod", { y: -8, rotation: -7, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.25);
-  } else if (style === "bubbles") {
-    tl.to(".body-hop", { x: -16, rotation: -6, y: -14, duration: 0.22, ease: "sine.inOut" }, 0)
-      .to(".body-hop", { x: 16, rotation: 6, y: -18, duration: 0.28, ease: "sine.inOut" })
-      .to(".body-hop", { x: -14, rotation: -5, y: -12, duration: 0.26, ease: "sine.inOut" })
-      .to(".body-hop", { x: 12, rotation: 5, y: -16, duration: 0.26, ease: "sine.inOut" })
-      .to(".body-hop", { x: 0, rotation: 0, y: 0, duration: 0.28, ease: "back.out(1.8)" });
-  } else if (style === "hearts") {
-    tl.to(".body-hop", { scaleY: 0.92, scaleX: 1.06, duration: 0.15 }, 0)
-      .to(".body-hop", { rotation: -9, scaleY: 1.04, scaleX: 0.97, y: -12, duration: 0.22, ease: "sine.inOut" })
-      .to(".body-hop", { rotation: 9, scaleY: 1.04, scaleX: 0.97, y: -14, duration: 0.26, ease: "sine.inOut" })
-      .to(".body-hop", { rotation: -8, y: -10, duration: 0.24, ease: "sine.inOut" })
-      .to(".body-hop", { rotation: 8, y: -12, duration: 0.24, ease: "sine.inOut" })
-      .to(".body-hop", { rotation: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.25, ease: "back.out(2)" });
-  } else {
     hop(tl, 46);
-    tl.to(".nod", { rotation: 10, y: -6, duration: 0.16, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.15);
+    tl.to(".body-hop", { y: -38, scaleY: 1.05, duration: 0.24, ease: "power2.out" }, 0.96)
+      .to(".body-hop", { y: 0, scaleY: 0.93, scaleX: 1.07, duration: 0.22, ease: "power2.in" }, 1.2)
+      .to(".body-hop", { y: -44, scaleY: 1.06, scaleX: 0.96, duration: 0.24, ease: "power2.out" }, 1.44)
+      .to(".body-hop", { y: 0, scaleY: 0.93, scaleX: 1.06, duration: 0.22, ease: "power2.in" }, 1.68)
+      .to(".body-hop", { scaleX: 1, scaleY: 1, duration: 0.28, ease: "back.out(2)" }, 1.92);
+  } else if (style === "fireworks") {
+    tl.to(".body-hop", { scaleX: 1.09, scaleY: 0.87, duration: 0.16, ease: "power2.in" }, 0)
+      .to(".body-hop", { y: -62, scaleX: 0.95, scaleY: 1.09, duration: 0.32, ease: "power2.out" }, 0.16)
+      .to(".body-hop", { y: 0, scaleX: 1.08, scaleY: 0.89, duration: 0.28, ease: "power2.in" }, 0.48)
+      .to(".body-hop", { y: -48, scaleX: 0.96, scaleY: 1.07, duration: 0.28, ease: "power2.out" }, 0.82)
+      .to(".body-hop", { y: 0, scaleX: 1.06, scaleY: 0.92, duration: 0.26, ease: "power2.in" }, 1.1)
+      .to(".body-hop", { scaleX: 1, scaleY: 1, duration: 0.28, ease: "back.out(2.2)" }, 1.38)
+      .to(".nod", { y: -10, rotation: -8, duration: 0.2, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0.22);
+  } else if (style === "bubbles") {
+    tl.to(".body-hop", { x: -18, rotation: -7, y: -18, duration: 0.26, ease: "sine.inOut" }, 0)
+      .to(".body-hop", { x: 18, rotation: 7, y: -22, duration: 0.3, ease: "sine.inOut" })
+      .to(".body-hop", { x: -16, rotation: -6, y: -16, duration: 0.28, ease: "sine.inOut" })
+      .to(".body-hop", { x: 16, rotation: 6, y: -20, duration: 0.28, ease: "sine.inOut" })
+      .to(".body-hop", { x: -14, rotation: -5, y: -16, duration: 0.28, ease: "sine.inOut" })
+      .to(".body-hop", { x: 12, rotation: 5, y: -18, duration: 0.28, ease: "sine.inOut" })
+      .to(".body-hop", { x: 0, rotation: 0, y: 0, duration: 0.32, ease: "back.out(1.8)" });
+  } else if (style === "hearts") {
+    tl.to(".body-hop", { scaleY: 0.91, scaleX: 1.07, duration: 0.16 }, 0)
+      .to(".body-hop", { rotation: -10, scaleY: 1.05, scaleX: 0.96, y: -16, duration: 0.25, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: 10, scaleY: 1.05, scaleX: 0.96, y: -18, duration: 0.28, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: -9, y: -14, duration: 0.26, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: 9, y: -16, duration: 0.26, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: -7, y: -12, duration: 0.26, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: 7, y: -14, duration: 0.26, ease: "sine.inOut" })
+      .to(".body-hop", { rotation: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.3, ease: "back.out(2)" });
+  } else {
+    hop(tl, 52);
+    tl.to(".body-hop", { y: -38, scaleY: 1.05, duration: 0.24, ease: "power2.out" }, 1.0)
+      .to(".body-hop", { y: 0, scaleY: 0.94, scaleX: 1.05, duration: 0.22, ease: "power2.in" }, 1.24)
+      .to(".body-hop", { scaleX: 1, scaleY: 1, duration: 0.25, ease: "back.out(2)" }, 1.48)
+      .to(".nod", { rotation: 11, y: -8, duration: 0.18, yoyo: true, repeat: 9, ease: "sine.inOut" }, 0.15);
   }
   for (const [part, origin, side] of [
     [".flop-left", "85% 20%", 1],
@@ -412,14 +424,25 @@ function pipoDance(tl: Timeline, style: (typeof celebrations)[number]) {
   ] as const) {
     tl.set(part, { transformOrigin: origin }, 0).to(
       part,
-      { rotation: side * 24, duration: 0.16, yoyo: true, repeat: 6, ease: "sine.inOut" },
+      { rotation: side * 28, duration: 0.17, yoyo: true, repeat: 11, ease: "sine.inOut" },
       0.08,
     );
   }
 }
 
-export function celebrateEnglish(forced?: (typeof celebrations)[number]) {
-  const kind = forced ?? nextCelebration();
+export type CelebrateOptions =
+  | (typeof celebrations)[number]
+  | {
+      style?: (typeof celebrations)[number];
+      visual?: Node;
+      muted?: boolean;
+    };
+
+export function celebrateEnglish(options?: CelebrateOptions) {
+  const opts =
+    typeof options === "string" ? { style: options } : (options ?? {});
+  const kind = opts.style ?? nextCelebration();
+  playVictorySound(kind, Boolean(opts.muted));
   return play((tl, dog) => {
     dog.classList.add("beaming");
     pipoDance(tl, kind);
@@ -430,149 +453,212 @@ export function celebrateEnglish(forced?: (typeof celebrations)[number]) {
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height * 0.42;
 
+    // Warm golden celebratory flash behind the burst
+    const flash = document.createElement("span");
+    flash.className = "fx-flash";
+    stage.append(flash);
+    tl.set(flash, { x: cx, y: cy, scale: 0.4, opacity: 0 }, 0)
+      .to(flash, { scale: 1.9, opacity: 0.72, duration: 0.35, ease: "power2.out" }, 0)
+      .to(flash, { scale: 2.35, opacity: 0, duration: 1.15, ease: "power1.in" }, 0.45);
+
+    // Pre-reader floating picture medallion reinforcing the spoken English concept (zero text!)
+    if (opts.visual) {
+      const medal = document.createElement("div");
+      medal.className = "fx-medal";
+      medal.append(opts.visual);
+      stage.append(medal);
+      const topY = Math.max(82, h * 0.16);
+      tl.set(medal, { left: "50%", top: topY, xPercent: -50, yPercent: -50, scale: 0.2, opacity: 0, rotation: -8 }, 0)
+        .to(medal, { scale: 1.14, opacity: 1, rotation: 4, duration: 0.38, ease: "back.out(2.4)" }, 0.04)
+        .to(medal, { scale: 1.0, rotation: -3, duration: 0.32, ease: "sine.inOut" }, 0.44)
+        .to(medal, { top: topY - 12, scale: 1.07, rotation: 3, duration: 0.9, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.76)
+        .to(medal, { top: topY - 34, scale: 0.7, opacity: 0, duration: 0.42, ease: "power2.in" }, 2.55);
+    }
+
+    // Joyful emoji burst launching from both bottom corners in 2 waves!
+    const cornerIcons = ["🎉", "⭐", "✨", "🎈", "🌟", "🥳", "🎊", "💫"];
+    for (let i = 0; i < 16; i++) {
+      const em = document.createElement("span");
+      em.className = "fx-corner";
+      em.textContent = cornerIcons[i % cornerIcons.length];
+      em.style.fontSize = 30 + (i % 4) * 9 + "px";
+      stage.append(em);
+      const fromLeft = i % 2 === 0;
+      const startX = fromLeft ? w * 0.03 : w * 0.97;
+      const startY = h * 0.96;
+      const wave = i >= 8 ? 0.65 : 0;
+      const delay = wave + (i % 4) * 0.06;
+      const targetX = fromLeft
+        ? w * (0.14 + ((i * 19) % 34) / 100)
+        : w * (0.86 - ((i * 19) % 34) / 100);
+      const peakY = h * (0.14 + ((i * 17) % 38) / 100);
+      tl.set(em, { x: startX, y: startY, scale: 0.2, opacity: 0, rotation: 0 }, 0)
+        .to(em, { scale: 1.2, opacity: 1, duration: 0.22, ease: "back.out(2)" }, delay)
+        .to(em, { x: targetX, rotation: (fromLeft ? 1 : -1) * (25 + (i % 5) * 18), duration: 1.7, ease: "power2.out" }, delay)
+        .to(em, { y: peakY, duration: 0.82, ease: "power2.out" }, delay)
+        .to(em, { y: peakY + h * 0.34, duration: 1.05, ease: "power1.in" }, delay + 0.82)
+        .to(em, { opacity: 0, scale: 0.55, duration: 0.35 }, delay + 1.55);
+    }
+
     if (kind === "confetti") {
-      for (let i = 0; i < 36; i++) {
+      // 2 huge cannon waves of 72 vibrant confetti pieces lasting ~3.0s
+      for (let i = 0; i < 72; i++) {
         const piece = document.createElement("i");
         piece.className = "fx-confetti fx-shape-" + (i % 4);
         piece.style.background = fxColors[i % fxColors.length];
         stage.append(piece);
+        const wave = i >= 36 ? 0.55 : 0;
         const side = i % 2 ? 1 : -1;
-        const start = (i % 6) * 0.04;
-        const spread = (0.14 + ((i * 37) % 100) / 140) * w * 0.55;
-        const lift = (0.28 + ((i * 23) % 100) / 180) * h * 0.52;
-        tl.set(piece, { x: cx, y: cy, scale: 0, rotation: 0 }, 0)
-          .to(piece, { scale: 0.9 + (i % 4) * 0.25, duration: 0.14 }, start)
+        const originX = i % 3 === 0 ? cx : i % 3 === 1 ? w * 0.14 : w * 0.86;
+        const originY = i % 3 === 0 ? cy : h * 0.78;
+        const start = wave + (i % 8) * 0.045;
+        const spread = (0.12 + ((i * 37) % 100) / 110) * w * 0.58;
+        const lift = (0.34 + ((i * 23) % 100) / 140) * h * 0.62;
+        tl.set(piece, { x: originX, y: originY, scale: 0, rotation: 0 }, 0)
+          .to(piece, { scale: 1.05 + (i % 4) * 0.3, duration: 0.16 }, start)
           .to(
             piece,
             {
-              x: cx + side * spread,
-              rotation: side * (220 + i * 29),
-              duration: 1.45,
+              x: originX + side * spread,
+              rotation: side * (320 + i * 31),
+              duration: 2.15,
               ease: "power1.out",
             },
             start,
           )
-          .to(piece, { y: cy - lift, duration: 0.45, ease: "power2.out" }, start)
-          .to(piece, { y: h + 40, duration: 1.0, ease: "power1.in" }, start + 0.45)
-          .to(piece, { opacity: 0, duration: 0.25 }, start + 1.25);
+          .to(piece, { y: originY - lift, duration: 0.58, ease: "power2.out" }, start)
+          .to(piece, { y: h + 50, duration: 1.55, ease: "power1.in" }, start + 0.58)
+          .to(piece, { opacity: 0, duration: 0.35 }, start + 1.85);
       }
     } else if (kind === "fireworks") {
+      // 6 multi-color firework bursts across 3 waves lasting ~3.0s
       const bursts = [
-        { x: w * 0.24, y: h * 0.26, delay: 0.05, color: "#ffcb37" },
-        { x: w * 0.76, y: h * 0.24, delay: 0.32, color: "#ff76b0" },
-        { x: w * 0.5, y: h * 0.19, delay: 0.58, color: "#26d5b7" },
+        { x: w * 0.2, y: h * 0.28, delay: 0.04, color: "#ffcb37" },
+        { x: w * 0.8, y: h * 0.26, delay: 0.26, color: "#ff76b0" },
+        { x: w * 0.5, y: h * 0.2, delay: 0.52, color: "#26d5b7" },
+        { x: w * 0.28, y: h * 0.18, delay: 0.95, color: "#a65ef2" },
+        { x: w * 0.72, y: h * 0.22, delay: 1.28, color: "#4093ed" },
+        { x: w * 0.5, y: h * 0.3, delay: 1.62, color: "#ff5e57" },
       ];
       for (const b of bursts) {
         const ring = document.createElement("span");
         ring.className = "fx-ring";
         ring.style.borderColor = b.color;
         stage.append(ring);
-        tl.set(ring, { x: b.x, y: b.y, scale: 0.1, opacity: 0.95 }, 0).to(
+        tl.set(ring, { x: b.x, y: b.y, scale: 0.1, opacity: 1 }, 0).to(
           ring,
-          { scale: 2.8, opacity: 0, duration: 0.65, ease: "power2.out" },
+          { scale: 3.6, opacity: 0, duration: 0.95, ease: "power2.out" },
           b.delay,
         );
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 16; i++) {
           const spark = document.createElement("i");
-          spark.className = "fx-star";
+          spark.className = "fx-star fx-star-lg";
           spark.style.background = i % 2 ? b.color : fxColors[(i + 2) % fxColors.length];
           stage.append(spark);
-          const angle = (i / 12) * Math.PI * 2;
-          const dist = Math.min(w, h) * (0.14 + (i % 3) * 0.045);
+          const angle = (i / 16) * Math.PI * 2;
+          const dist = Math.min(w, h) * (0.16 + (i % 4) * 0.055);
           tl.set(spark, { x: b.x, y: b.y, scale: 0, opacity: 1 }, 0)
             .to(
               spark,
               {
                 x: b.x + Math.cos(angle) * dist,
-                y: b.y + Math.sin(angle) * dist + 24,
-                scale: 1.15,
-                rotation: 180,
-                duration: 0.55,
+                y: b.y + Math.sin(angle) * dist + 36,
+                scale: 1.25,
+                rotation: 240,
+                duration: 0.82,
                 ease: "power2.out",
               },
               b.delay,
             )
-            .to(spark, { scale: 0.2, opacity: 0, duration: 0.35 }, b.delay + 0.45);
+            .to(spark, { scale: 0.25, opacity: 0, duration: 0.52 }, b.delay + 0.65);
         }
       }
     } else if (kind === "bubbles") {
-      for (let i = 0; i < 22; i++) {
+      // 38 glossy rainbow bubbles floating up in 2 lush waves lasting ~3.1s
+      for (let i = 0; i < 38; i++) {
         const bubble = document.createElement("span");
         bubble.className = "fx-bubble";
-        const size = 22 + (i % 5) * 11;
+        const size = 28 + (i % 6) * 11;
         bubble.style.width = bubble.style.height = size + "px";
         bubble.style.borderColor = fxColors[i % fxColors.length];
         stage.append(bubble);
-        const startX = w * (0.12 + ((i * 31) % 76) / 100);
-        const drift = (i % 2 ? 1 : -1) * (18 + (i % 4) * 10);
-        const delay = (i % 7) * 0.08;
-        tl.set(bubble, { x: startX, y: h * 0.88, scale: 0.2, opacity: 0 }, 0)
-          .to(bubble, { scale: 1, opacity: 0.92, duration: 0.25 }, delay)
+        const startX = w * (0.08 + ((i * 29) % 84) / 100);
+        const drift = (i % 2 ? 1 : -1) * (24 + (i % 5) * 12);
+        const wave = i >= 19 ? 0.65 : 0;
+        const delay = wave + (i % 8) * 0.08;
+        tl.set(bubble, { x: startX, y: h * 0.92, scale: 0.2, opacity: 0 }, 0)
+          .to(bubble, { scale: 1.05, opacity: 0.96, duration: 0.3 }, delay)
           .to(
             bubble,
             {
-              y: h * (0.06 + (i % 4) * 0.07),
+              y: h * (0.04 + (i % 4) * 0.07),
               x: startX + drift,
-              duration: 1.2,
+              duration: 1.65,
               ease: "sine.out",
             },
             delay,
           )
-          .to(bubble, { scale: 1.45, opacity: 0, duration: 0.18 }, delay + 1.15);
+          .to(bubble, { scale: 1.6, opacity: 0, duration: 0.24 }, delay + 1.55);
       }
     } else if (kind === "hearts") {
+      // 34 glowing hearts, notes & stars rising in 2 joyful waves lasting ~3.0s
       const glyphs = ["♥", "♪", "♫", "★"];
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 34; i++) {
         const el = document.createElement("span");
         el.className = "fx-glyph";
         el.textContent = glyphs[i % glyphs.length];
         el.style.color = fxColors[i % fxColors.length];
-        el.style.fontSize = 26 + (i % 4) * 10 + "px";
+        el.style.fontSize = 32 + (i % 5) * 11 + "px";
         stage.append(el);
-        const startX = cx + ((i % 7) - 3) * (w * 0.11);
-        const delay = (i % 6) * 0.08;
-        tl.set(el, { x: startX, y: cy + 20, scale: 0, opacity: 0 }, 0)
-          .to(el, { scale: 1.15, opacity: 1, duration: 0.22, ease: "back.out(2)" }, delay)
+        const startX = w * (0.1 + ((i * 31) % 80) / 100);
+        const wave = i >= 17 ? 0.6 : 0;
+        const delay = wave + (i % 7) * 0.08;
+        tl.set(el, { x: startX, y: cy + 60, scale: 0, opacity: 0 }, 0)
+          .to(el, { scale: 1.25, opacity: 1, duration: 0.26, ease: "back.out(2.2)" }, delay)
           .to(
             el,
             {
-              y: h * (0.08 + (i % 4) * 0.08),
-              x: startX + (i % 2 ? 28 : -28),
-              rotation: i % 2 ? 18 : -18,
-              duration: 1.25,
+              y: h * (0.05 + (i % 4) * 0.08),
+              x: startX + (i % 2 ? 42 : -42),
+              rotation: i % 2 ? 22 : -22,
+              duration: 1.75,
               ease: "power1.out",
             },
             delay,
           )
-          .to(el, { opacity: 0, scale: 0.6, duration: 0.25 }, delay + 1.05);
+          .to(el, { opacity: 0, scale: 0.6, duration: 0.32 }, delay + 1.48);
       }
     } else {
+      // Pulsing radiant halo + 44 golden/teal shooting stars in 2 waves lasting ~3.1s
       const halo = document.createElement("span");
       halo.className = "fx-halo";
       stage.append(halo);
       tl.set(halo, { x: cx, y: cy + 20, scale: 0.3, opacity: 0 }, 0)
-        .to(halo, { scale: 1.5, opacity: 0.85, duration: 0.35, ease: "power2.out" }, 0)
-        .to(halo, { scale: 1.9, opacity: 0, duration: 0.9, ease: "power1.in" }, 0.55);
-      for (let i = 0; i < 24; i++) {
+        .to(halo, { scale: 1.75, opacity: 0.92, duration: 0.4, ease: "power2.out" }, 0)
+        .to(halo, { scale: 2.05, opacity: 0.78, duration: 0.7, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.4)
+        .to(halo, { scale: 2.35, opacity: 0, duration: 0.95, ease: "power1.in" }, 1.8);
+      for (let i = 0; i < 44; i++) {
         const star = document.createElement("i");
         star.className = "fx-star fx-star-lg";
-        star.style.background = i % 3 === 0 ? "#26d5b7" : "#ffcb37";
+        star.style.background =
+          i % 3 === 0 ? "#26d5b7" : i % 3 === 1 ? "#ffcb37" : "#ff76b0";
         stage.append(star);
-        const x = w * (0.06 + ((i * 29) % 88) / 100);
-        const delay = (i % 8) * 0.06;
-        tl.set(star, { x, y: -30, scale: 0.7 + (i % 3) * 0.3, rotation: 0 }, 0)
+        const x = w * (0.04 + ((i * 23) % 92) / 100);
+        const wave = i >= 22 ? 0.65 : 0;
+        const delay = wave + (i % 9) * 0.065;
+        tl.set(star, { x, y: -36, scale: 0.85 + (i % 4) * 0.3, rotation: 0 }, 0)
           .to(
             star,
             {
-              y: h + 30,
-              x: x + (i % 2 ? 32 : -32),
-              rotation: i % 2 ? 320 : -320,
-              duration: 1.35,
+              y: h + 40,
+              x: x + (i % 2 ? 48 : -48),
+              rotation: i % 2 ? 420 : -420,
+              duration: 1.75,
               ease: "power1.in",
             },
             delay,
           )
-          .to(star, { opacity: 0, duration: 0.25 }, delay + 1.15);
+          .to(star, { opacity: 0, duration: 0.32 }, delay + 1.5);
       }
     }
   });

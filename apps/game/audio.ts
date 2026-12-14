@@ -352,3 +352,110 @@ function playQueue(
   }
   next();
 }
+
+export type VictoryStyle =
+  | "confetti"
+  | "fireworks"
+  | "bubbles"
+  | "hearts"
+  | "stars";
+
+let victoryCtx: AudioContext | undefined;
+
+// Playful Web Audio victory fanfare reserved for spoken English celebrations.
+export function playVictorySound(style: VictoryStyle, muted: boolean) {
+  if (muted || typeof window === "undefined") return;
+  const Ctor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!Ctor) return;
+  try {
+    victoryCtx ??= new Ctor();
+    if (victoryCtx.state === "suspended") void victoryCtx.resume();
+    const ctx = victoryCtx;
+    const now = ctx.currentTime + 0.02;
+
+    const melodies: Record<VictoryStyle, [number, number, number][]> = {
+      // [freqHz, startOffsetSec, durationSec]
+      confetti: [
+        [523.25, 0.0, 0.14], // C5
+        [659.25, 0.1, 0.14], // E5
+        [783.99, 0.2, 0.16], // G5
+        [1046.5, 0.32, 0.45], // C6
+        [1318.5, 0.44, 0.55], // E6 sparkle
+      ],
+      fireworks: [
+        [392.0, 0.0, 0.14], // G4
+        [523.25, 0.11, 0.14], // C5
+        [659.25, 0.22, 0.16], // E5
+        [783.99, 0.34, 0.2], // G5
+        [1046.5, 0.5, 0.52], // C6
+        [1567.98, 0.62, 0.45], // G6 pop
+      ],
+      bubbles: [
+        [523.25, 0.0, 0.11], // C5
+        [587.33, 0.08, 0.11], // D5
+        [659.25, 0.16, 0.11], // E5
+        [783.99, 0.24, 0.13], // G5
+        [880.0, 0.33, 0.15], // A5
+        [1046.5, 0.44, 0.52], // C6
+      ],
+      hearts: [
+        [587.33, 0.0, 0.16], // D5
+        [739.99, 0.12, 0.16], // F#5
+        [880.0, 0.24, 0.18], // A5
+        [1174.66, 0.38, 0.54], // D6
+        [1479.98, 0.52, 0.48], // F#6
+      ],
+      stars: [
+        [783.99, 0.0, 0.13], // G5
+        [987.77, 0.09, 0.13], // B5
+        [1174.66, 0.18, 0.16], // D6
+        [1567.98, 0.3, 0.55], // G6
+        [1975.53, 0.44, 0.48], // B6 twinkle
+      ],
+    };
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.18, now);
+    master.connect(ctx.destination);
+
+    const wave: OscillatorType =
+      style === "fireworks"
+        ? "triangle"
+        : style === "stars" || style === "hearts"
+          ? "sine"
+          : "triangle";
+
+    for (const [freq, offset, dur] of melodies[style]) {
+      const osc = ctx.createOscillator();
+      const harm = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const hGain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + offset);
+      harm.type = "sine";
+      harm.frequency.setValueAtTime(freq * 2, now + offset);
+
+      gain.gain.setValueAtTime(0.0001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.65, now + offset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
+
+      hGain.gain.setValueAtTime(0.0001, now + offset);
+      hGain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.02);
+      hGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur * 0.8);
+
+      osc.connect(gain);
+      harm.connect(hGain);
+      gain.connect(master);
+      hGain.connect(master);
+      osc.start(now + offset);
+      harm.start(now + offset);
+      osc.stop(now + offset + dur + 0.03);
+      harm.stop(now + offset + dur + 0.03);
+    }
+  } catch {
+    // AudioContext may be blocked in headless or restricted environments.
+  }
+}

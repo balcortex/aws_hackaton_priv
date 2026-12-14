@@ -1188,10 +1188,48 @@ dialog [role="status"]:empty{display:none}
     0 3px #562e20;
 }
 .fx-halo {
-  width: min(76vw, 44dvh);
+  width: min(82vw, 48dvh);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #ffe46b99 0%, #ffcb3744 45%, transparent 72%);
+  background: radial-gradient(circle, #ffe46bbb 0%, #ffcb3755 45%, transparent 72%);
+}
+.fx-flash {
+  width: min(86vw, 56dvh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5a8cc 0%, #ffcb3755 42%, transparent 70%);
+}
+.fx-medal {
+  width: clamp(92px, 15dvh, 134px);
+  height: clamp(92px, 15dvh, 134px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffef7 0%, #ffe680 78%, #ffcb37 100%);
+  border: 6px solid #562e20;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  translate: none;
+  box-shadow:
+    inset 0 5px #fffef7,
+    0 8px 0 #562e20,
+    0 18px 30px rgba(82, 44, 29, 0.3);
+  z-index: 25;
+}
+.fx-medal > svg,
+.fx-medal > .swatch {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fx-medal > .swatch {
+  border-radius: 50%;
+  border: 4px solid #562e20;
+  box-shadow: inset 0 6px rgba(255, 255, 255, 0.45);
+}
+.fx-corner {
+  line-height: 1;
+  filter: drop-shadow(0 4px 6px rgba(82, 44, 29, 0.28));
+  z-index: 22;
 }
 .burst i {
   position: absolute;
