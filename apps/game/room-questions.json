@@ -1,0 +1,42 @@
+{
+  "animals": {
+    "elephant": ["🐘", "elefante", "elefantes", "elephants"],
+    "cat": ["🐱", "gato", "gatos", "cats"],
+    "dog": ["🐶", "perro", "perros", "dogs"],
+    "rabbit": ["🐰", "conejo", "conejos", "rabbits"],
+    "turtle": ["🐢", "tortuga", "tortugas", "turtles"],
+    "frog": ["🐸", "rana", "ranas", "frogs"],
+    "whale": ["🐳", "ballena", "ballenas", "whales"],
+    "lion": ["🦁", "león", "leones", "lions"],
+    "chick": ["🐥", "pollito", "pollitos", "chicks"],
+    "butterfly": ["🦋", "mariposa", "mariposas", "butterflies"],
+    "dinosaur": ["🦕", "dinosaurio", "dinosaurios", "dinosaurs"],
+    "snail": ["🐌", "caracol", "caracoles", "snails"]
+  },
+  "fruits": {
+    "grape": ["🍇", "uva", "las uvas", "grapes"],
+    "apple": ["🍎", "manzana", "las manzanas", "apples"],
+    "banana": ["🍌", "plátano", "los plátanos", "bananas"],
+    "strawberry": ["🍓", "fresa", "las fresas", "strawberries"],
+    "pear": ["🍐", "pera", "las peras", "pears"],
+    "watermelon": ["🍉", "sandía", "las sandías", "watermelons"],
+    "pineapple": ["🍍", "piña", "las piñas", "pineapples"],
+    "peach": ["🍑", "durazno", "los duraznos", "peaches"],
+    "lemon": ["🍋", "limón", "los limones", "lemons"],
+    "mango": ["🥭", "mango", "los mangos", "mangoes"],
+    "orange": ["🍊", "naranja", "las naranjas", "oranges"]
+  },
+  "colors": {
+    "pink": ["rosa", "#ff76b0", "rosas", "rosas"],
+    "blue": ["azul", "#4093ed", "azules", "azules"],
+    "red": ["rojo", "#ee403e", "rojos", "rojas"],
+    "yellow": ["amarillo", "#ffd332", "amarillos", "amarillas"],
+    "purple": ["morado", "#994ede", "morados", "moradas"],
+    "green": ["verde", "#47bd62", "verdes", "verdes"],
+    "orange": ["naranja", "#ff9326", "naranjas", "naranjas"],
+    "turquoise": ["turquesa", "#22c8bf", "turquesas", "turquesas"]
+  },
+  "kinds": ["animal", "fruit", "like", "wonder", "paint", "count"],
+  "moods": ["happy", "curious", "surprised", "encouraging"],
+  "styles": ["playful", "curious", "gentle"]
+}

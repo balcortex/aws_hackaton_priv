@@ -12,3 +12,8 @@ __pycache__/
 test-results/
 playwright-report/
 *.tsbuildinfo
+/public/assets/vosk-model-*.tar.gz
+infra/.lambda_build/
+infra/cdk.out/
+infra/cdk-outputs.json
+infra/lambda.zip

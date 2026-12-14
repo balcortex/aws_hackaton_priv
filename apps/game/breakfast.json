@@ -1,7 +1,7 @@
 {
   "home": "¡Hola! Soy Pipo. ¿Jugamos?",
   "hello": "¡Hola! Soy Pipo.",
-  "wake": "¡Hoy es mi cumpleaños! ¿Me ayudas a preparar el desayuno?",
+  "wake": "¡Vamos a desayunar! Toca la bandeja.",
   "discover-apple": "Manzana en inglés se dice [apple].",
   "discover-banana": "Plátano en inglés se dice [banana].",
   "discover-milk": "Leche en inglés se dice [milk].",
@@ -40,5 +40,20 @@
   "bear": "Osito.",
   "train": "Tren.",
   "ball": "Pelota.",
-  "tray": "Desayuno."
+  "tray": "Desayuno.",
+  "room-fruit": "¿Cuál es tu fruta favorita? Toca una.",
+  "room-colors": "¿Cuál es tu color favorito? Toca uno.",
+  "room-numbers": "¡Vamos a contar! Toca un grupo de bolitas.",
+  "room-pets": "¿Qué mascota te gusta? Toca una.",
+  "room-apple": "Manzana. [Apple.]",
+  "room-banana": "Plátano. [Banana.]",
+  "room-red": "Rojo. [Red.]",
+  "room-blue": "Azul. [Blue.]",
+  "room-yellow": "Amarillo. [Yellow.]",
+  "room-one": "Uno. [One.]",
+  "room-two": "Uno, dos. [Two.]",
+  "room-three": "Uno, dos, tres. [Three.]",
+  "room-dog": "Perro. [Dog.]",
+  "room-cat": "Gato. [Cat.]",
+  "room-rabbit": "Conejo. [Rabbit.]"
 }

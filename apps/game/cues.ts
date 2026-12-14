@@ -4,12 +4,6 @@ import type { Clip } from "./lines";
 
 // Nonverbal prompts. The named food art is shared with the actual tap targets.
 const drawings = {
-  birthday: `<path d="M58 26c-17 0-6-15 0-22 6 9 15 22 0 22" fill="#ffae27"/>
-    <rect x="51" y="28" width="14" height="29" rx="4" fill="#18c6af"/>
-    <rect x="14" y="49" width="88" height="54" rx="10" fill="#ffc44a"/>
-    <path d="M15 81h86v10H15" fill="#ff8265" stroke="none"/>
-    <path d="M13 58q0-15 15-15h60q15 0 15 15v6q-3 17-17 7l-4-6q-6-6-11 4l-4 7q-9 11-18 0l-4-7q-5-9-11-2l-5 6q-14 7-16-7Z" fill="#fff9e2"/>
-    <path d="M6 104h104" stroke-width="7"/><path d="M28 54l5 3m17-3 5-2m21 2 3 3" stroke="#fc6c56"/>`,
   find: `<path d="M69 72l31 31" stroke-width="24"/><path d="M69 72l31 31" stroke="#ffb635" stroke-width="15"/>
     <circle cx="47" cy="46" r="39" fill="#13c3ab"/><circle cx="47" cy="46" r="30" fill="#d4f7ff"/>
     <path d="M28 41q2-9 12-13" stroke="white" stroke-width="8"/>
@@ -29,7 +23,8 @@ const drawings = {
   retry: `<g fill="none" stroke-width="10"><path d="M9 41q49-42 98 0M25 60q33-27 66 0M44 78q14-11 28 0"/><path stroke="#e3533f" d="M18 13l80 88"/></g><circle cx="58" cy="96" r="5"/>`,
   pause: `<circle cx="58" cy="58" r="47" fill="#ffd462"/><path d="M43 38v40M73 38v40" stroke-width="14"/>`,
 };
-type Cue = keyof typeof drawings | "branch" | "apple" | "banana" | "milk";
+type Cue =
+  keyof typeof drawings | "branch" | "apple" | "banana" | "milk" | "tray";
 
 export function cueFor(p: Profile, last: Clip): Cue {
   if (last === "rest" || last === "retry" || last === "pause") return last;
@@ -46,7 +41,7 @@ export function cueFor(p: Profile, last: Clip): Cue {
     case "finish":
       return p.scene;
     default:
-      return "birthday";
+      return "tray";
   }
 }
 
@@ -56,7 +51,12 @@ export function drawCue(p: Profile, last: Clip) {
   const cue = cueFor(p, last);
   box.dataset.cue = cue;
   if (cue === "branch") box.innerHTML = picture("banana") + picture("milk");
-  else if (cue === "apple" || cue === "banana" || cue === "milk")
+  else if (
+    cue === "apple" ||
+    cue === "banana" ||
+    cue === "milk" ||
+    cue === "tray"
+  )
     box.innerHTML = picture(cue);
   else
     box.innerHTML = `<svg viewBox="0 0 116 116" stroke="#562e20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${drawings[cue]}</svg>`;

@@ -1,7 +1,8 @@
 const curtain = `<path d="M8 15H130Q136 167 61 262Q74 307 80 391Q46 406 2 391L11 262Z" fill="#56c9ac"/>
 <path d="M65 19Q65 175 36 257M94 19Q109 142 48 252M30 273L27 384M44 270L56 390" fill="none" stroke="#30ad95" stroke-width="12"/>
 <rect x="4" y="250" width="66" height="29" rx="13" fill="#ffb648"/>`;
-const cloud = (cls: string) => `<path class="cloud ${cls}" d="M0 38Q0 14 26 18C38-12 80-7 87 21Q117 13 118 38Q118 49 98 49H20Q0 49 0 38" fill="#fffdeb"/>`;
+const cloud = (cls: string) =>
+  `<path class="cloud ${cls}" d="M0 38Q0 14 26 18C38-12 80-7 87 21Q117 13 118 38Q118 49 98 49H20Q0 49 0 38" fill="#fffdeb"/>`;
 const panes = `<svg class="window" viewBox="0 0 540 420">
 <rect x="22" y="18" width="496" height="378" rx="55" fill="#e38a49" stroke="#a75029" stroke-width="7"/>
 <rect x="44" y="37" width="452" height="338" rx="37" fill="#81dafa" stroke="#ffe2a1" stroke-width="9"/>
@@ -42,6 +43,17 @@ export const room = `<div class="room" aria-hidden="true">
 <div class="rug"></div>
 </div>`;
 
-export const logo = `<svg class="logo" viewBox="0 0 414 133" role="img" aria-label="Pipalo">
-<g stroke="#593322" stroke-linejoin="round" text-anchor="middle" font-family="Fredoka" font-size="114" font-weight="700">
-${[19, 11, 0].map((width) => `<g stroke-width="${width}" ${width === 19 ? 'stroke="#fff9e0"' : ""}>${[..."Pipalo"].map((l, i) => `<text transform="translate(${[56, 113, 166, 233, 285, 337][i]} ${[101, 95, 91, 95, 98, 105][i]}) rotate(${[-10, -5, -3, 4, 8, 11][i]})" fill="${["#ff7653", "#ffc031", "#0fc6a4", "#ff7955", "#ffc031", "#15b8c4"][i]}">${l}</text>`).join("")}</g>`).join("")}</g></svg>`;
+export const matchingCards = `<svg viewBox="0 0 120 105" aria-hidden="true" stroke="#542f20" stroke-width="5" stroke-linejoin="round">
+  ${["#ff866d", "#51d7ca"]
+    .map(
+      (
+        color,
+        i,
+      ) => `<g transform="translate(${i ? 76 : 40} 53) rotate(${i ? 14 : -13})">
+    <rect x="-29" y="-40" width="58" height="80" rx="10" fill="#fff6d7"/>
+    <rect x="-22" y="-33" width="44" height="66" rx="6" fill="${color}" stroke="none"/>
+    <path d="M0-18 6-6 19-4 9 5 12 18 0 12-12 18-9 5-19-4-6-6Z" fill="#ffdc56" stroke-width="3"/>
+  </g>`,
+    )
+    .join("")}
+</svg>`;

@@ -1,3 +1,4 @@
+import {prepareVoice,revokeVoice,voiceSupported,voiceEnabled} from "./voice";
 import { type Profile, food, clear, newSession, stopped } from "./state";
 import { names } from "./lines";
 import { icon } from "./items";
@@ -38,6 +39,12 @@ export function family(p: Profile, done: () => void, save?: () => Promise<void>)
         .join("")}</tbody></table>
       <form>${limit("limit", "Por sesión")}${limit("daily", "Por día")}
       <label>Mostrar subtítulos<input type="checkbox" name="captions" ${p.captions ? "checked" : ""}></label>
+      <details id="voice-settings"><summary>Micrófono · ${voiceEnabled()?"activado":"apagado"}</summary>
+      <p>Prueba solo para adultos. Al tocar el micrófono, Vosk reconoce una palabra en español en este dispositivo durante un máximo de cinco segundos. Pipalo no guarda ni envía la grabación o la transcripción. Para pronunciar la respuesta, el navegador puede enviar la frase del juego a su servicio de voz.</p>
+      <p>La primera descarga es de unos 40 MB. El navegador pedirá permiso al tocar el micrófono. Para desactivar, vuelve aquí o recarga la página. También puedes revocar el permiso en los ajustes del sitio.</p>
+      ${voiceSupported()?'<label>Autorizo la prueba con mi propia voz en esta pestaña<input name="voice" type="checkbox" '+(voiceEnabled()?"checked":"")+'></label>':'<p>Usa un navegador compatible con HTTPS. Puedes seguir jugando con dibujos.</p>'}
+      </details>
+      <p role="status"></p>
       <button class="primary">Guardar y volver</button></form>
       ${stopped(p) && p.limit && p.active >= p.limit * 60 ? '<button id="renew">Nueva sesión</button>' : ""}
       <p>El progreso se guarda solo en este navegador. Si borras sus datos, se perderá.</p>
@@ -46,6 +53,20 @@ export function family(p: Profile, done: () => void, save?: () => Promise<void>)
     panel.querySelector("form")!.onsubmit = async (e) => {
       e.preventDefault();
       const values = new FormData(panel.querySelector("form")!);
+      if(values.has("voice")&&!voiceEnabled()){
+        const status=panel.querySelector<HTMLElement>('[role="status"]')!;
+        const submit=panel.querySelector<HTMLButtonElement>("form .primary")!;
+        status.textContent="Preparando el reconocimiento de voz…";
+        submit.disabled=true;
+        try{
+          await prepareVoice();
+          if(!panel.open||!submit.isConnected||!voiceEnabled())return;
+        }catch{
+          status.textContent="No se pudo descargar el modelo. Puedes guardar y jugar sin micrófono.";
+          panel.querySelector<HTMLInputElement>('[name="voice"]')!.checked=false;
+          return;
+        }finally{submit.disabled=false;}
+      }else if(!values.has("voice"))revokeVoice();
       p.limit = Number(values.get("limit"));
       p.daily = Number(values.get("daily"));
       p.captions = values.has("captions");
@@ -54,11 +75,15 @@ export function family(p: Profile, done: () => void, save?: () => Promise<void>)
       await save?.();
       panel.close();
     };
+    panel.querySelector<HTMLInputElement>('[name="voice"]')?.addEventListener("change",e=>{
+      if(!(e.target as HTMLInputElement).checked)revokeVoice();
+    });
     panel.querySelector("#renew")?.addEventListener("click", () => {
       newSession(p);
       panel.close();
     });
     panel.querySelector("#delete")!.addEventListener("click", () => {
+      revokeVoice();
       show(
         "¿Borrar el progreso?",
         `<p>Perderás las palabras, los regalos y los ajustes en este dispositivo.</p>
@@ -88,7 +113,10 @@ export function family(p: Profile, done: () => void, save?: () => Promise<void>)
       input.select();
     }
   };
-  panel.onclose = done;
+  panel.onclose = () => {
+    if(!voiceEnabled())revokeVoice();
+    done();
+  };
   panel.showModal();
   panel.querySelector("input")!.focus();
 }

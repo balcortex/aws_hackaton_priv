@@ -1,13 +1,19 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const tap = (page: Page, id: string) =>
-  page
+const tap = async (page: Page, id: string) => {
+  if (["breakfast", "sound", "family"].includes(id)) {
+    await page.locator("#app.welcome,#app.story").waitFor();
+    if (await page.locator(".welcome .extras[hidden]").count())
+      await page.keyboard.press("Escape");
+  }
+  await page
     .locator('[data-action="' + id + '"]')
     .first()
     .click();
+};
 async function start(page: Page) {
   await page.goto("/");
-  for (const id of ["play", "tray", "apple", "banana", "milk"])
+  for (const id of ["breakfast", "tray", "apple", "banana", "milk"])
     await tap(page, id);
 }
 async function family(page: Page) {
@@ -59,7 +65,7 @@ test("a returning learner gets an approved first question from the planner", asy
     });
     await route.fulfill({ json: { first: "milk" } });
   });
-  await tap(page, "play");
+  await tap(page, "breakfast");
   const planned = page.waitForResponse("**/v1/episodes/plan");
   await tap(page, "tray");
   await planned;
@@ -71,7 +77,7 @@ test("a returning learner gets an approved first question from the planner", asy
 });
 test("desktop and portrait layout", async ({ page }, info) => {
   await page.goto("/");
-  await page.locator(".start").waitFor();
+  await page.locator(".welcome .pet").waitFor();
   for (const [width, height] of [
     [1366, 768],
     [390, 844],
@@ -145,6 +151,7 @@ test("assisted answer, resume, both foods, no microphone, guest gift and dashboa
   await expect(page.locator(".finish")).toBeVisible();
   await page.reload();
   await tap(page, "home");
+  await page.keyboard.press("Escape");
   await expect(page.locator(".toy")).toHaveAttribute("data-action", "bear");
   await family(page);
   await expect(page.locator("tbody tr").first().locator("td")).toHaveText([
@@ -195,8 +202,10 @@ test("rapid taps, parent challenge and local deletion", async ({ page }) => {
   ]);
   await page.getByText("Borrar progreso").click();
   await page.getByText("Sí, borrar todo").click();
+  await expect(page.locator(".welcome .pet")).toBeVisible();
+  await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("button", { name: "Jugar", exact: true }),
+    page.getByRole("button", { name: "Desayuno", exact: true }),
   ).toBeVisible();
 });
 
@@ -209,9 +218,10 @@ test("follow pictures from start to finish with no sound, captions or motion", a
   await tap(page, "sound");
   const picture = page.locator(".cue");
   const action = page.locator(".primary");
-  await expect(action).toHaveText("");
-  await action.click();
-  await expect(picture).toHaveAttribute("data-cue", "birthday");
+  const breakfast = page.locator("[data-action=breakfast]");
+  await expect(breakfast).toHaveText("");
+  await breakfast.click();
+  await expect(picture).toHaveAttribute("data-cue", "tray");
   await page.locator(".choices .plate").click();
   for (let i = 0; i < 3; i++) await page.locator(".choices .plate").click();
   async function matchPicture() {
@@ -239,6 +249,6 @@ test("follow pictures from start to finish with no sound, captions or motion", a
   // The save must complete and the dialog must close before the reload.
   await expect(page.getByRole("dialog")).toBeHidden();
   await page.reload();
-  await tap(page, "play");
-  await expect(page.locator(".captioned > span")).toContainText("cumpleaños");
+  await tap(page, "breakfast");
+  await expect(page.locator(".captioned > span")).toContainText("bandeja");
 });

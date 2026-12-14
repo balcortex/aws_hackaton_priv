@@ -17,7 +17,10 @@ async function openGame(page: Page) {
     });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Jugar", exact: true }).click();
+  await page.locator(".welcome .pet").waitFor();
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => delete document.body.dataset.speech);
+  await page.getByRole("button", { name: "Desayuno", exact: true }).click();
 }
 
 test("local audio plays, stops on mute, replays and stops on navigation", async ({
@@ -76,7 +79,7 @@ test("speech marks cue the word, ears and fruit only during teaching", async ({
 }, info) => {
   await openGame(page);
   await expect(page.locator(".pipo")).toHaveAttribute("data-mood", "surprised");
-  await page.waitForSelector('.spoken:text-is("cumpleaños")');
+  await page.waitForSelector('.spoken:text-is("bandeja")');
   await page.screenshot({ path: info.outputPath("surprised.png") });
   await page.locator("[data-action=tray]").click();
   await expect(page.locator(".pipo")).toHaveAttribute("data-mood", "teaching");
@@ -113,7 +116,7 @@ test("reduced motion leaves the caption and character still during playback", as
   await expect(page.locator(".spoken,.named,[data-mouth],.accent")).toHaveCount(
     0,
   );
-  await expect(page.locator(".bubble")).toContainText("cumpleaños");
+  await expect(page.locator(".bubble")).toContainText("bandeja");
 });
 
 test("unavailable clips fall back to the catalog with explicit language switches", async ({

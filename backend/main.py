@@ -7,9 +7,11 @@ from fastapi import FastAPI
 from mangum import Mangum
 from pydantic import BaseModel, ConfigDict, Field
 from .planner import router as planner_router
+from .room_speech import router as speech_router
 
 app = FastAPI(title="Pipalo breakfast", version="0.1.0")
 app.include_router(planner_router)
+app.include_router(speech_router)
 handler = Mangum(app, lifespan="off")
 
 Word = Literal["apple", "banana", "milk"]

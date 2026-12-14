@@ -1,14 +1,16 @@
 # Pipalo
 
-Pipalo is a portrait browser game for Spanish-speaking children starting at age three. In the first story, Pipo the puppy needs help making breakfast. A child hears a word, taps a picture, and gives Pipo the food he asked for. Later, another companion can use that word in a new adventure with less Spanish help.
+Pipalo is a portrait browser game for Spanish-speaking preschoolers (ages 3–5) learning their first English words with Pipo the puppy. Opening the app goes straight to Pipo in his room — no reading or menus required.
 
-**Local prototype.** Play Pipo's Breakfast in Spanish, discover three English words, find the matching food, choose a breakfast path and give Pipo each item. Practice saying “milk” aloud or tap to continue. Choose a toy and find it back at home. Open **Familia** for local progress, play limits and deletion.
-
-This build has one guest profile stored in IndexedDB. Clearing site data erases progress. The stateless Python API evaluates each trial. Pipo speaks through prerecorded Amazon Polly clips, with browser speech available as a fallback. The private preview can use Bedrock to choose the first Find It word for returning learners and adjust the number of pictures and language in Feed Me. See the [preview configuration](AWS_SETUP.md#4-limit-spending-before-public-traffic) and [release checklist](ROADMAP.md).
+**What works right now:**
+- **Direct interactive Pipo room:** Tap Pipo (or turn on the microphone) to explore **23 original flat cartoon SVG animals and fruits**, **8 paintable colors**, **written numerals `1–5`**, and **animated nodding/shaking Pipo Sí/No faces**.
+- **Amazon Bedrock (`amazon.nova-lite-v1:0`) as Dialogue & Mood Director:** On each round (`/v1/room/question`), Nova Lite chooses `{kind, item, color, count, motion, mood, style}` strictly validated by Pydantic against the reviewed catalog — never sending raw model prose to the child. Local deterministic fallback keeps gameplay working without AWS credentials.
+- **Explicit bilingual teaching & English-only celebrations:** Pipo teaches *"Azul en inglés se dice blue"*, *"Cinco en inglés se dice five"*, etc. Touch and Spanish speech always work warmly; speaking an **English word** out loud unlocks one of **5 full-screen celebrations** (rainbow confetti, fireworks, bubbles, hearts/music, golden star shower) with energetic Pipo dance choreography.
+- **Continuous turn-gated hands-free voice:** Optional tap-to-talk / hands-free speech recognition (`es-MX` + English words + phonetic aliases) that automatically mutes with a slashed-mic icon whenever Pipo speaks and re-opens afterward. Zero audio or transcripts are stored.
+- **Amazon Polly narration & lip-sync:** 80+ pre-generated bilingual Polly clips (including all 23 room nouns, 8 colors, `1–5`, and greeting) with Polly speech-mark viseme timelines (`apps/game/clips/timing.json`).
+- **Local guest progress:** Stored in IndexedDB on the device; zero cloud persistence for guest profiles. See [AI safety](AI_SAFETY.md), [AWS setup](AWS_SETUP.md), and [the roadmap](ROADMAP.md).
 
 ## Run locally
-
-Tap the paired-cards icon at home to play Memorama. Match pictures across the two columns and hear the Spanish and English food names. The private Bedrock preview can offer three pairs once the child has answered independently on at least two foods. Two pairs are always available.
 
 Tested with Node.js 24, npm, Python 3.11 and uv. From the repository root in PowerShell, create a local environment and build the game.
 
@@ -20,7 +22,7 @@ npm run build
 .\.venv\Scripts\python.exe -m uvicorn backend.preview:app --host 127.0.0.1 --port 8787 --no-access-log
 ```
 
-Open [Pipalo on localhost](http://127.0.0.1:8787). Tap Pipo or the large play triangle to start. Children can follow the pictures and Pipo's voice without reading. With sound muted, matching pictures count as assisted practice. Adults can enable synchronized captions under **Familia → Mostrar subtítulos**. The server must stay running to score choices. No AWS credentials are needed. Rebuild after source changes. The preview serves only the built frontend and API.
+Open [Pipalo on localhost](http://127.0.0.1:8787). Tap Pipo or use the microphone button to play. Set `$env:PIPALO_BEDROCK = '1'` before starting Uvicorn to enable live Amazon Nova Lite planning in `us-east-2` (without it, the app uses local fallback planning with zero AWS calls). Rebuild after source changes. The preview serves only the built frontend and API.
 
 For development, run `.\.venv\Scripts\python.exe -m uvicorn backend.main:app --port 8000 --reload --no-access-log` in one terminal and `npm run dev` in another. Vite proxies `/v1` to port 8000. Different origins have separate guest profiles.
 
@@ -72,6 +74,7 @@ The artwork is original inline SVG. The browser animates individual layers with 
 
 | Decision | Where to look |
 | --- | --- |
+| Live AWS services, request flow, and redeploy steps | [Current architecture](CURRENT_ARCHITECTURE.md) |
 | Who plays, what guests can do, and how parents stay in control | [Product requirements](PRD.md) |
 | What happens on each tap and how the stories branch | [Game design](GAME_DESIGN.md) |
 | How Pipalo distinguishes recognition from mastery | [Learning engine](LEARNING_ENGINE.md) |
@@ -88,3 +91,19 @@ The artwork is original inline SVG. The browser animates individual layers with 
 The original [challenge](reto.md) and [rules](reglas.md) stay in Spanish. Project documentation and code use English. The interface uses Spanish, with English introduced through play.
 
 Submit by **December 14, 2026 at 23:59 UTC−6**. Keep this development repository private. Publish the reviewed submission in a separate public GitHub repository with its own history, a working demo link, and a presentation video of at most five minutes.
+
+## Adult drawing experiment
+
+Run `python -m backend.art_lab` from the repository root with the backend environment active and the pipalo AWS profile signed in. Open [the local lab](http://127.0.0.1:8791/). Only enter synthetic Spanish object descriptions. The single-model button sends the description to Nova Lite in us-east-2 and uses up to two billable calls, capped at 30 calls per lab process independently of the game. Stop with Ctrl+C when running in the foreground.
+
+Nova Lite drafts an English art brief and generates coordinates, colors and dimensions. Python builds the SVG from validated shapes. There is no vocabulary list, template library or microphone. The lab checks drawing syntax only. Outputs can be misleading or inappropriate. Keep it separate from game routes and child-facing assets. Run `python -m pytest backend/test_art_lab.py` for offline checks.
+
+### Comparing direct SVG generation
+
+Choose **Comparar tres modelos** to send one synthetic noun to Nova Lite, Kimi K2.5 and Qwen3 Coder 480B. This uses three calls from the same lab allowance. Responses are rebuilt using permitted SVG elements and attributes and displayed as images. Live comparisons stay in memory. Visual correctness still needs review.
+
+Run `python -m backend.art_benchmark` to generate missing first attempts for five synthetic prompts (up to 15 paid calls). The benchmark stores private results under `.uv-cache/art/benchmark`. Open [the comparison](http://127.0.0.1:8791/comparison) in the running lab. The three models receive the same text prompt and 2,600-token limit, with default sampling and no retries. The report estimates list costs using input and output counts and the [Ohio price catalog](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-2/index.json). It includes incomplete outputs and excludes credits. Latency measures the call to Bedrock, excluding browser rendering.
+
+### Kimi style reference test
+
+Use **Kimi con y sin referencia** in the local lab for a fresh pair of calls. Both requests use the same subject and token limit. The second includes the [Pipo teaching screenshot](docs/voice/teaching.png) and a direction to borrow only its illustration style. Never use screenshots of child sessions. Run `python -m backend.art_benchmark --reference` for up to five additional calls and [open the saved comparison](http://127.0.0.1:8791/reference). Saved comparisons reuse the original text-only benchmark. Each cell represents one attempt, so differences can reflect sampling or service load.

@@ -13,13 +13,13 @@ from botocore.exceptions import BotoCoreError, ClientError
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "apps" / "game"
-SCRIPT_V1 = "4345009cc23280d95008d1f80481cdcd" "cd5b3e5c7eef919ca89005f8306c8d6d"
+SCRIPT_V1 = "c15168d4e113dc47487bf4cc03afcfdbaac6933476ace591f9e1cca7e2dc7f7a"
 VOICES = {
     "Pipo": ("Mia", "95%", "+37%"),
     "Luna": ("Lupe", "90%", "+5%"),
     "Momo": ("Enrique", "88%", "-5%"),
 }
-MAX_CHARACTERS = 1600
+MAX_CHARACTERS = 3000
 # Pitch relative to Mia and rate relative to her normal speaking speed.
 PIPO_PROFILES = {
     "normal": (VOICES["Pipo"][2], VOICES["Pipo"][1]),
@@ -44,7 +44,7 @@ def mood(key):
         return "sleepy"
     if key == "branch":
         return "mysterious"
-    if key.startswith("discover-") or key in {"repeat", "model"}:
+    if key.startswith(("discover-", "room-")) and key not in {"room-hello", "room-fruit", "room-colors", "room-numbers", "room-pets"} or key in {"repeat", "model"}:
         return "teaching"
     if key.startswith(("clue-", "show-")) or key in {"pause", "retry", "help"}:
         return "encouraging"
@@ -55,7 +55,28 @@ def digest(data):
     return sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
-def catalog(samples):
+def room_catalog():
+    data = json.loads((GAME / "room-questions.json").read_text(encoding="utf-8"))
+    cap = lambda s: s[0].upper() + s[1:]
+    clips = {
+        "room-hello": ("Pipo", "¡Hola! Soy Pipo. Tócame o usa el micrófono para jugar."),
+    }
+    for group in ("animals", "fruits"):
+        for item_id, (_, single, _, _) in data[group].items():
+            clips[f"room-{item_id}"] = ("Pipo", f"{cap(single)} en inglés se dice [{item_id}].")
+    for color_id, (label, *_) in data["colors"].items():
+        clips[f"room-color-{color_id}"] = ("Pipo", f"{cap(label)} en inglés se dice [{color_id}].")
+    for idx, (es, en) in enumerate(
+        [("Uno", "one"), ("Dos", "two"), ("Tres", "three"), ("Cuatro", "four"), ("Cinco", "five")],
+        start=1,
+    ):
+        clips[f"room-num-{idx}"] = ("Pipo", f"{es} en inglés se dice [{en}].")
+    return clips
+
+
+def catalog(samples, room=False):
+    if room:
+        return room_catalog()
     if samples:
         return {
             name.lower(): (name, f"¡Hola! Soy {name}. ¿Jugamos? "
@@ -66,7 +87,10 @@ def catalog(samples):
     lines = json.loads((GAME / "breakfast.json").read_text(encoding="utf-8"))
     if digest(lines) != SCRIPT_V1:
         raise ValueError("Script changed. Review the new catalog before generation.")
-    return {key: ("Pipo", line) for key, line in lines.items()}
+    combined = {key: ("Pipo", line) for key, line in lines.items()}
+    if (GAME / "room-questions.json").is_file():
+        combined.update(room_catalog())
+    return combined
 
 
 def request(name, line, *, key):
@@ -137,12 +161,12 @@ def synthesize(polly, params):
     return data, result["RequestCharacters"]
 
 
-def prepare(samples=False, generate=False, *, directory=None, factory=client):
+def prepare(samples=False, generate=False, *, room=False, directory=None, factory=client):
     folder = directory or (ROOT / "samples" if samples else GAME / "clips")
     index = folder / "manifest.json"
     manifest = json.loads(index.read_text()) if index.exists() else {}
     pending = {}
-    for key, (name, line) in catalog(samples).items():
+    for key, (name, line) in catalog(samples, room=room).items():
         params = request(name, line, key=key)
         path = folder / f"{key}.mp3"
         entry = manifest.get(key, {})
@@ -176,10 +200,11 @@ def prepare(samples=False, generate=False, *, directory=None, factory=client):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--samples", action="store_true", help="Select the three voice auditions")
+    parser.add_argument("--room", action="store_true", help="Select the room vocabulary clips")
     parser.add_argument("--generate", action="store_true", help="Enable billable calls for missing clips")
     args = parser.parse_args()
     try:
-        prepare(args.samples, args.generate)
+        prepare(args.samples, args.generate, room=args.room)
     except ClientError as exc:
         raise SystemExit(f"Polly stopped ({exc.response['Error']['Code']}).") from None
     except (BotoCoreError, OSError, ValueError, KeyError) as exc:

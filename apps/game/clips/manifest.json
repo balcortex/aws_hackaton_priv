@@ -174,6 +174,241 @@
     "request": "de840ed3abe98fbaf322beaf7be20c29d854e05db527187f3dfcc58447adc97b",
     "sha256": "73e7c9efe5ade99131e95e14b1a85478a5744daa371e9afa70728f9af6d4c35b"
   },
+  "room-apple": {
+    "line": "Manzana en ingl\u00e9s se dice [apple].",
+    "request": "23a762e6d4719cdc144bf3c693533ab229292acca80c6e90a6a6be93f684fadd",
+    "sha256": "6edee120e11988b64c8074887b2e348f5bc6b109b6a4e6aadf3fc246abdea085"
+  },
+  "room-banana": {
+    "line": "Pl\u00e1tano en ingl\u00e9s se dice [banana].",
+    "request": "7b866c2d2c85236d4f7be807cac0c6cc62ff5667d4707f38e65c94cc6c5507e7",
+    "sha256": "f6daf2c366fe2a7de95a065a1b0d70ee32d76bfcc36ada4a087706352a784415"
+  },
+  "room-blue": {
+    "line": "Azul. [Blue.]",
+    "request": "42c7de639fd6770e39e09539777178051785d3b94d126a5f4b2b87438e16ffe7",
+    "sha256": "534dd3b3f7e9b6fe9e41e9283efef8c9eb544502154c755f0784cab1b666e468"
+  },
+  "room-butterfly": {
+    "line": "Mariposa en ingl\u00e9s se dice [butterfly].",
+    "request": "2f6f5a7429b1bab8cdf07a84057636dd4642ccadba1d9281c7fe4225df6a7068",
+    "sha256": "8f968751b0e94c5f1735e5a14489d4e496838dc3a02853b73d29494f3c7d6f3c"
+  },
+  "room-cat": {
+    "line": "Gato en ingl\u00e9s se dice [cat].",
+    "request": "8cc7ccd36e566f861cd8ea88f83a23b6c068f6ebe44b94fff92148c3e51dde37",
+    "sha256": "29c1fa7e00e88c5e320ac17ecc4ccec29e300960f9b9cdd80d57094699992034"
+  },
+  "room-chick": {
+    "line": "Pollito en ingl\u00e9s se dice [chick].",
+    "request": "9b78ec986fd4a45f1cec4096a9890ff8838ff96e6e6fd91dbdf94eb5d64b27cc",
+    "sha256": "00928e67d56803c38d2d48404aaa8512daa08d51d4c9006bd11e3732c6da698a"
+  },
+  "room-color-blue": {
+    "line": "Azul en ingl\u00e9s se dice [blue].",
+    "request": "cc28b6371996f5214655b6bf9383bdc3525c51a9d6fde9587e06004ecae0c3c9",
+    "sha256": "da17385effa956197452456a2ed97fdb3a304cc15d2f08217fe1303c559656ea"
+  },
+  "room-color-green": {
+    "line": "Verde en ingl\u00e9s se dice [green].",
+    "request": "73d5b89f6b9eaf37545effe9f57bde6ef719d4a3974f6680697d306055d7f257",
+    "sha256": "34e1c10b5589d58f8c4ce28a1936295ac81b2217cf25f0048de4d5fd6fe72d01"
+  },
+  "room-color-orange": {
+    "line": "Naranja en ingl\u00e9s se dice [orange].",
+    "request": "acd1217c9a89427000d4c0f3bbc1880407d55978802114a4abda30e2383f868f",
+    "sha256": "886d0dc8ca6defbcb4039fea2b1bcce8ff3ad44cac3be0b426a746641f280cba"
+  },
+  "room-color-pink": {
+    "line": "Rosa en ingl\u00e9s se dice [pink].",
+    "request": "147786d066d1b0ebc0abc81aa713abf1cd8ce80a4e00b3b2b87e14a72252ca90",
+    "sha256": "efb966e28f5affa6128b976e40dd893f5d3cbb68cf01ec185f656d7a6859a19a"
+  },
+  "room-color-purple": {
+    "line": "Morado en ingl\u00e9s se dice [purple].",
+    "request": "05eedd0ee8d0e1a091caeaee9912e0e1dddee36402e75c2f9b1117a44f20abec",
+    "sha256": "b70d0eca0b4eba94581e72d2fba73b93206a1cc0349a832711eeafbdaaccf56f"
+  },
+  "room-color-red": {
+    "line": "Rojo en ingl\u00e9s se dice [red].",
+    "request": "20ffb7b90b1d3860382d89d7ec8f448014444b633bf472a215cf9b9122665105",
+    "sha256": "7f44756819948c850bd937c651e16b2ab1eed74a3759882e522bd9c85a733b97"
+  },
+  "room-color-turquoise": {
+    "line": "Turquesa en ingl\u00e9s se dice [turquoise].",
+    "request": "6f4b6d1be2b9e6f47c7e8bf445a1386053b3edf490315b5b46861da6ed94872e",
+    "sha256": "326e5848a76969b30fcf00c580942059bfcb3cf5a75a49654e50982455624966"
+  },
+  "room-color-yellow": {
+    "line": "Amarillo en ingl\u00e9s se dice [yellow].",
+    "request": "49cf8a033ee1412660299f5fcd702dd48f3ca917b754eb49e4921302a4ff5f6b",
+    "sha256": "89792d6dbb876262e8bf1242e360c4907fd692896decdea76b6172270a129088"
+  },
+  "room-colors": {
+    "line": "\u00bfCu\u00e1l es tu color favorito? Toca uno.",
+    "request": "edfdae885fe0580b8bdd66b54c6f313b0dad3c6c1315d11903b48bfe2996e3fc",
+    "sha256": "a32acfd628967862d46194a66c1a1d1e88bf1e67c38830858c3926411a133e61"
+  },
+  "room-dinosaur": {
+    "line": "Dinosaurio en ingl\u00e9s se dice [dinosaur].",
+    "request": "366fbdf0aa8a93902acc86c3cbf962de73a7cbc532faeb0acede70979abc2f77",
+    "sha256": "f2a1366e82c463a8719a475e5444081cf2ddfe15d2d70a14876b48d858db243d"
+  },
+  "room-dog": {
+    "line": "Perro en ingl\u00e9s se dice [dog].",
+    "request": "ea20c98936300df767765317e85056eca93248939923b38c845229d6023dc449",
+    "sha256": "0b0cac2a47496ec517e5c2d765308a349c0669a15a1c333cffe1522c9bde8988"
+  },
+  "room-elephant": {
+    "line": "Elefante en ingl\u00e9s se dice [elephant].",
+    "request": "cb9a6cf12dae01be49c566940f7b4e110bdf77c080342384166238b05a2b5406",
+    "sha256": "5d675df290b2316c428553f502b6fa449fc874754634a83b87fa46eb3eb7b6af"
+  },
+  "room-frog": {
+    "line": "Rana en ingl\u00e9s se dice [frog].",
+    "request": "76958645118acbeb0e4fb065279fff9733a5a44919c9e5e5f070db56461214c0",
+    "sha256": "fef7d1edc907351dc0f22fd29b174f7baf9a62a6a182ab68e55ce9736f48485b"
+  },
+  "room-fruit": {
+    "line": "\u00bfCu\u00e1l es tu fruta favorita? Toca una.",
+    "request": "dc4f0357c35be3c804536552d71b2d9935f2e3e1b5e5cbf0c359d43862f4c18e",
+    "sha256": "eee69604caf1b8df9aef20a61121e77a7d177b14dd1d65d6c73c3c0b440d6f02"
+  },
+  "room-grape": {
+    "line": "Uva en ingl\u00e9s se dice [grape].",
+    "request": "ca5aa48261c5624e1030a0878827e3d38efa87848b7ae3c333cb3a7d73ab1a51",
+    "sha256": "c3e658f3052fc7dfc330194d311a8633373229c762cd23305ce4af7f0135f612"
+  },
+  "room-hello": {
+    "line": "\u00a1Hola! Soy Pipo. T\u00f3came o usa el micr\u00f3fono para jugar.",
+    "request": "c9a118ca138c115f5bc225284de3c907e6631868fbd79c689e1eddab44eb8f89",
+    "sha256": "b0243de3863a90a4159e7cddd1693d95c78c9edd431c0c27a645a5f84d40208c"
+  },
+  "room-lemon": {
+    "line": "Lim\u00f3n en ingl\u00e9s se dice [lemon].",
+    "request": "e677d850c6213d425c9d22344f31a1c2cb0d02c66d44f5c343d0597253ee5f13",
+    "sha256": "e6e344663f3a2fbb4588d6744cedbde542679b3c4ce2e572665145f85b4be6df"
+  },
+  "room-lion": {
+    "line": "Le\u00f3n en ingl\u00e9s se dice [lion].",
+    "request": "aff9b4a51602a3f1d2ff000995208d7bd0f1e063c86d1f2f53c863eb8d986465",
+    "sha256": "55facd0aaf178fb88655897d2fa4ba9775dcf7344fdacc3a6ec4daa84248a5c9"
+  },
+  "room-mango": {
+    "line": "Mango en ingl\u00e9s se dice [mango].",
+    "request": "16d89203ebd449c2597d0e80e8021c9e7a90c432c311bf33d5f3d829d3cdea1b",
+    "sha256": "2899d89090a5ff48594dabb567516b0cddb34e9d6ac4f2e36667c1205c7718f3"
+  },
+  "room-num-1": {
+    "line": "Uno en ingl\u00e9s se dice [one].",
+    "request": "39bc4d6a5f09dd262504859dc1397ebb75116b7cc655fed183facc527d845ccf",
+    "sha256": "825bc605c368a0a2afde822b0a1ab7fa6f300349c120fc1542028fafd9eba9f3"
+  },
+  "room-num-2": {
+    "line": "Dos en ingl\u00e9s se dice [two].",
+    "request": "973136c4a9d5dd62db48ede23e716e908669c89a0b5a16c6e56b1059bbcaed44",
+    "sha256": "1709d6dd14a1745a4831cebbb5823220e4c26cc220175a43885b33a55903024b"
+  },
+  "room-num-3": {
+    "line": "Tres en ingl\u00e9s se dice [three].",
+    "request": "5f8a427f368ceb46b4cd233e93c783ebc51d6cc2fa6e7acb4341217de8ad2b30",
+    "sha256": "f515181f36d3318d22608ff70c4fde9711a4622ab10d839f86f6d4bbc5f55741"
+  },
+  "room-num-4": {
+    "line": "Cuatro en ingl\u00e9s se dice [four].",
+    "request": "7d830a283440ba99e3bd0483e08b0d81e8f22ff0003f87a34afb84438ee8fb84",
+    "sha256": "06dbe0b6259268a0af82dc97ed8ca67b2de1e996e95ec44c093e324236ac3cc2"
+  },
+  "room-num-5": {
+    "line": "Cinco en ingl\u00e9s se dice [five].",
+    "request": "00f3a914f70be571b25bdcb9361b6ea582236685b3d7d28da1477855040bdaf3",
+    "sha256": "2d6a015007edec6832c41c977d9395cbfa796308387c56213b569c5dcceff49d"
+  },
+  "room-numbers": {
+    "line": "\u00a1Vamos a contar! Toca un grupo de bolitas.",
+    "request": "c44f5e29902e94845f831971ea4507418a9906f80bb7be2a8445dce71bc8950e",
+    "sha256": "fa45cfdd1e400e323c59278f52ad0621f756160e926e4f189dbe675d0f422dfb"
+  },
+  "room-one": {
+    "line": "Uno. [One.]",
+    "request": "e475fbe7ba29464d5eac58c1bffdacf7c52981d9e028330f63b9a6ead461f128",
+    "sha256": "4c4bf0de70ee8755f63e4bd07c9598501995cf33f097bad4a6d4487ea8fab0a6"
+  },
+  "room-orange": {
+    "line": "Naranja en ingl\u00e9s se dice [orange].",
+    "request": "acd1217c9a89427000d4c0f3bbc1880407d55978802114a4abda30e2383f868f",
+    "sha256": "886d0dc8ca6defbcb4039fea2b1bcce8ff3ad44cac3be0b426a746641f280cba"
+  },
+  "room-peach": {
+    "line": "Durazno en ingl\u00e9s se dice [peach].",
+    "request": "1ac87b64ea5a449dc0ef8248c1bfd42ac8a4a57989f44b15cc13a8937e25ea3a",
+    "sha256": "25a2e718cddc5a2084e8d5c371e0a52dc1e03cec85665d7499a48944ec175011"
+  },
+  "room-pear": {
+    "line": "Pera en ingl\u00e9s se dice [pear].",
+    "request": "b2a3caf240e26e2560f7326b761489dba0dd48e535d711dae3e8192932d7d481",
+    "sha256": "1a710036a9e97c0a259b8e8f5435c2422a10b5b01f6ec4b0b02bbdf34792a42c"
+  },
+  "room-pets": {
+    "line": "\u00bfQu\u00e9 mascota te gusta? Toca una.",
+    "request": "fcccece6ad9e4d95cbbccf992e4df9688157e27f48cd4c5990aa5b77a02b6e2f",
+    "sha256": "cab052fadd624c8fe54b8a5be51942302b9633fdad5e4ed955447305cceac4ac"
+  },
+  "room-pineapple": {
+    "line": "Pi\u00f1a en ingl\u00e9s se dice [pineapple].",
+    "request": "50f0ae2dabc750228788ef3b66d9c0752bca4acd05e9db8e85391e4298e4ddfd",
+    "sha256": "f14ed6831ea36790b6cce4e25fa9d53c4e6a29f217f87e4d713e6ee1e156f28d"
+  },
+  "room-rabbit": {
+    "line": "Conejo en ingl\u00e9s se dice [rabbit].",
+    "request": "a3e75e6cad35dbabf9d7df1be3385e72cf5caf6f57d5c8562079495dc73d755a",
+    "sha256": "20955b5ea5fbb8f20e34952cdbe4bcaa661909e421346a2ec81c2211599bf009"
+  },
+  "room-red": {
+    "line": "Rojo. [Red.]",
+    "request": "da9c6343d0a038481158194b1feb23f7ccd53ff9afc69252eaa16186cab3b634",
+    "sha256": "5e1b146da7c8df8b8fe6dcb51f11423de3545ded3284e38dd4e265e75e17d7b7"
+  },
+  "room-snail": {
+    "line": "Caracol en ingl\u00e9s se dice [snail].",
+    "request": "dfdbaaa4a0d11585153d1efc258a418e05d62258cd39ae7546271705dfc3215e",
+    "sha256": "2cff04b7bb7260bb6de2a5899325bbd0d5e8c558f858abb8cfad4bfe83197ab6"
+  },
+  "room-strawberry": {
+    "line": "Fresa en ingl\u00e9s se dice [strawberry].",
+    "request": "1c124d0d4f75a234060809bf62fc019fba7c83893b397387f90923b8b21c9185",
+    "sha256": "736d3c94da52b70acb2672c7607696e2526f7cf14dd1744fc47a3540bf90500a"
+  },
+  "room-three": {
+    "line": "Uno, dos, tres. [Three.]",
+    "request": "a53a374e3ba05e1d0bef861b610157448175871bcbafd9ce2e96e7109e21e946",
+    "sha256": "d764b2f0ef46de6169f04ac1b5c3bf55653237c379881e16bc08bd8c1b470009"
+  },
+  "room-turtle": {
+    "line": "Tortuga en ingl\u00e9s se dice [turtle].",
+    "request": "125d57a89dda85b25652aa9f081a2984cb7057345b86a2b36f80eece365635cf",
+    "sha256": "1da811ae2616d2cd68f233d254619d627beff0e7994f59eba825252374c41e6e"
+  },
+  "room-two": {
+    "line": "Uno, dos. [Two.]",
+    "request": "e2214fc4d770ce2adb2eb9a3752a362de61ac76e036a23152fc4777ad0e790cc",
+    "sha256": "81be7f9a64229b2cb6950d2d305b28cbdf235734461cdfaddd7542fda1609016"
+  },
+  "room-watermelon": {
+    "line": "Sand\u00eda en ingl\u00e9s se dice [watermelon].",
+    "request": "7d3c3c58e9008fb84595ecd5941082e6c959c25ff52a0d467f5db13d60781542",
+    "sha256": "45dc6fb7b61e823491be277ae615d5e2717311858a391b8c620bf850a57e2096"
+  },
+  "room-whale": {
+    "line": "Ballena en ingl\u00e9s se dice [whale].",
+    "request": "41e50ff9276b35a757c554fdb74a8a8d7d46c78dc278a581f656fdae6395ca47",
+    "sha256": "9ee78c676318f2a377f2c56db4140ad8d00129c072a824e93f38a3d212fe84a3"
+  },
+  "room-yellow": {
+    "line": "Amarillo. [Yellow.]",
+    "request": "2e3737670ec3af22b89faf11c3fd8647d831d504a7c9c83d7eb83e2b8420c9f8",
+    "sha256": "bdc45e674c2472d29cb51230b9031d73408efff73e16e3930c17a8396ddbbc86"
+  },
   "show-apple": {
     "line": "\u00a1Aqu\u00ed est\u00e1! Toca la manzana.",
     "request": "dd8d81ab0ddabfafc96fdcfb0405d19ed5699861ea6d1c7cdf906a2baa14a915",
@@ -205,8 +440,8 @@
     "sha256": "43235c3991812c2cd105b47efebb53380770436a92ba980766021602438c9271"
   },
   "wake": {
-    "line": "\u00a1Hoy es mi cumplea\u00f1os! \u00bfMe ayudas a preparar el desayuno?",
-    "request": "f3d246965be16b86eaf1059524c837ff6231093c0961057e5cbf34e4130b1b8f",
-    "sha256": "ba9c9b319d6f3753251479b2b3df5b194d278a878b45d5e333ebcfe2f820d849"
+    "line": "\u00a1Vamos a desayunar! Toca la bandeja.",
+    "request": "4eec322d84fd2a7548a2140437602865d18b23246c0a4a5bdc45211b3d90147b",
+    "sha256": "6546b8f326f0838af093c832efc4bdf4741e890693afe6398cbe81b558c91401"
   }
 }

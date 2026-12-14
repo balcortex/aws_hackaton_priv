@@ -26,6 +26,9 @@ export function picture(id: keyof typeof art) {
 }
 
 const symbols = {
+  mic:'<rect x="8" y="2" width="8" height="13" rx="4" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>',
+  micOff:'<rect x="8" y="2" width="8" height="13" rx="4" fill="currentColor" opacity="0.45"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8M3 3l18 18"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/>',
   cards:
     '<rect x="2" y="4" width="9" height="15" rx="2"/><rect x="13" y="6" width="9" height="15" rx="2"/><path d="M6.5 9v5m11-3v5"/>',
   star: '<path d="m12 3 2.7 5.5 6 .9-4.4 4.3 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.3 9.4l6-.9z"/>',

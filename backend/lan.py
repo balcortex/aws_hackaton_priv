@@ -23,7 +23,7 @@ def local_preview(interface: IPv4Interface):
                 return await Response(status_code=403)(scope, receive, send)
             path = scope["path"]
             routes = {
-                "/", "/v1/health", "/v1/attempts", "/v1/episodes/plan",
+                "/", "/v1/room/question", "/v1/room/speech", "/v1/health", "/v1/attempts", "/v1/episodes/plan",
                 "/v1/episodes/feed-plan", "/v1/episodes/memory-plan",
             }
             if path not in routes and not path.startswith("/assets/"):

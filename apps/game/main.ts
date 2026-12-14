@@ -1,11 +1,13 @@
+import {voiceSupported,voiceEnabled,prepareVoice,listen,isListening,stopListening} from "./voice";
 import "@fontsource/fredoka/latin-700.css";
 import "@fontsource/nunito/latin-800.css";
 import "./style.css";
 import { enterScene, playToy, reactToChoice, stopMotion } from "./motion";
-import { room, logo } from "./home";
+import { room, matchingCards } from "./home";
 import { pipo } from "./pipo";
 import { picture, icon } from "./items";
-import { say, silence, isSpeaking } from "./audio";
+import { say, silence, isSpeaking, speakRoom } from "./audio";
+import { startPainting } from "./painting";
 import { type Clip, names, promptFor } from "./lines";
 import { showCaption } from "./performance";
 import { drawCue } from "./cues";
@@ -48,6 +50,11 @@ let current: Clip[] = [];
 let findPlan: ReturnType<typeof prepareFind> | undefined;
 let feedPlan: ReturnType<typeof prepareFeed> | undefined;
 let closeMemory: (() => void) | undefined;
+let painting: ReturnType<typeof startPainting> | undefined;
+let exploringUntil = 0;
+let voiceLoading = false;
+let handsFree = false;
+let resumeTimer = 0;
 const button = (
   action: string,
   title: string,
@@ -77,15 +84,117 @@ function controls(home: boolean) {
 }
 
 function home() {
-  return `${controls(true)}
-  <div class="title">${logo}<h1 class="sr-only">El desayuno de Pipo</h1></div>
-  <div class="hero">${button("play", "Jugar con Pipo", pipo, "pet")}
-   ${object(p.gifts[0] ?? "ball", "toy")}</div>
-  <div class="start">${primary("play", resume() ? "Continuar" : "Jugar", "play")}
-    ${button("memory", "Memorama", icon("cards"), "circle memory-entry")}</div>`;
+  return `<h1 class="sr-only">Pipalo</h1>
+  <div class="hero">${button("talk", "Hablar con Pipo", pipo, "pet")}</div>
+  <div class="conversation" hidden>
+    <span class="room-caption" aria-live="polite" hidden></span>
+    <button type="button" class="painting" hidden data-action="replay-picture"></button>
+    <div class="room-conversation"></div>
+  </div>
+  ${voiceSupported()?button("listen","Activar micrófono",icon("mic")+icon("micOff")+icon("stop"),"circle voice-button"):""}`;
+}
+
+function stopHandsFree() {
+  handsFree = false;
+  voiceLoading = false;
+  clearTimeout(resumeTimer);
+  stopListening();
+  const mic = app.querySelector<HTMLButtonElement>(".voice-button");
+  if (mic) {
+    mic.removeAttribute("data-voice");
+    mic.setAttribute("aria-label", "Activar micrófono");
+  }
+}
+
+function pauseMicForSpeech() {
+  clearTimeout(resumeTimer);
+  stopListening();
+  const mic = app.querySelector<HTMLButtonElement>(".voice-button");
+  if (handsFree && mic) {
+    mic.dataset.voice = "waiting";
+    mic.setAttribute("aria-label", "Micrófono en pausa mientras Pipo habla");
+  }
+}
+
+function scheduleVoiceTurn(delay = 350) {
+  if (!handsFree || !voiceEnabled() || document.hidden || clockBlocked() || dialog.open)
+    return;
+  clearTimeout(resumeTimer);
+  const mic = app.querySelector<HTMLButtonElement>(".voice-button");
+  if (mic && isSpeaking()) {
+    mic.dataset.voice = "waiting";
+    mic.setAttribute("aria-label", "Micrófono en pausa mientras Pipo habla");
+  }
+  resumeTimer = window.setTimeout(() => {
+    if (!handsFree || isSpeaking() || document.hidden || clockBlocked() || dialog.open)
+      return;
+    openVoiceTurn();
+  }, delay);
+}
+
+function openVoiceTurn() {
+  const mic = app.querySelector<HTMLButtonElement>(".voice-button");
+  if (!mic || !mic.isConnected || !voiceEnabled() || !handsFree) return;
+  exploringUntil = Date.now() + 20000;
+  const labels = Array.from(
+    app.querySelectorAll<HTMLElement>(".room-answer"),
+    (el) => el.getAttribute("aria-label")!,
+  );
+  listen(
+    mic,
+    labels,
+    (intent, denied) => {
+      if (denied) {
+        stopHandsFree();
+        speakRoom(
+          "No pude activar el micrófono. Puedes tocar los dibujos.",
+          p.muted,
+        );
+        return;
+      }
+      if (!handsFree || clockBlocked() || !mic.isConnected || dialog.open) return;
+      if (intent && "id" in intent) {
+        stopConversation(true);
+        enterScene("greet");
+        painting = startPainting(
+          app,
+          () => p.muted,
+          !!p.captions,
+          intent.id,
+          speechHooks,
+          intent.lang === "en" ? intent.word : undefined,
+        );
+      } else if (intent && "index" in intent) {
+        painting?.answer(
+          intent.index,
+          intent.lang === "en" ? intent.word : undefined,
+        );
+      } else {
+        // Silence or unrecognized audio: keep hands-free open and quietly re-arm.
+        scheduleVoiceTurn(180);
+      }
+    },
+    10000,
+  );
+}
+
+const speechHooks = {
+  onSpeakStart: pauseMicForSpeech,
+  onSpeakEnd: scheduleVoiceTurn,
+};
+
+function stopConversation(keepHandsFree = false) {
+  if (!keepHandsFree) stopHandsFree();
+  else {
+    clearTimeout(resumeTimer);
+    stopListening();
+  }
+  painting?.stop();
+  painting = undefined;
 }
 
 function openMemory() {
+  stopConversation();
   stopHints();
   silence();
   stopMotion();
@@ -126,6 +235,7 @@ function bottom() {
 }
 
 function render(message: Clip[] = [], voice = true) {
+  stopConversation();
   closeMemory?.();
   closeMemory = undefined;
   stopHints();
@@ -269,7 +379,14 @@ async function act(action: string) {
     return;
   }
   if (broken || busy || dialog.open) return;
-  if (closeMemory && action === "sound") {
+  if (action !== "listen") {
+    clearTimeout(resumeTimer);
+    stopListening();
+  }
+  if (
+    (closeMemory || app.classList.contains("welcome")) &&
+    action === "sound"
+  ) {
     p.muted = !p.muted;
     silence();
     const sound = app.querySelector('[data-action="sound"]')!;
@@ -286,6 +403,7 @@ async function act(action: string) {
     return;
   }
   if (action === "family") {
+    stopConversation();
     stopHints();
     silence();
     stopMotion();
@@ -310,11 +428,66 @@ async function act(action: string) {
     return;
   }
   if (clockBlocked()) return;
+  if (app.classList.contains("welcome")) {
+    if (action === "listen" && voiceSupported()) {
+      const mic = app.querySelector<HTMLButtonElement>(".voice-button")!;
+      if (voiceLoading || handsFree || isListening()) {
+        stopHandsFree();
+        return;
+      }
+      silence();
+      handsFree = true;
+      exploringUntil = Date.now() + 20000;
+      if (app.classList.contains("thinking")) stopConversation(true);
+      if (!voiceEnabled()) {
+        voiceLoading = true;
+        mic.dataset.voice = "loading";
+        mic.setAttribute("aria-label", "Cancelar micrófono");
+        try {
+          await prepareVoice();
+        } catch {
+          stopHandsFree();
+          speakRoom(
+            "No pude activar el micrófono. Puedes tocar los dibujos.",
+            p.muted,
+          );
+          return;
+        }
+        if (!voiceLoading || !handsFree || !mic.isConnected || clockBlocked() || dialog.open) {
+          stopHandsFree();
+          return;
+        }
+        voiceLoading = false;
+      }
+      if (isSpeaking()) pauseMicForSpeech();
+      else openVoiceTurn();
+      return;
+    }
+    if (action === "talk") {
+      stopConversation(true);
+      silence();
+      exploringUntil = Date.now() + 20000;
+      enterScene("greet");
+      painting = startPainting(app, () => p.muted, !!p.captions, undefined, speechHooks);
+      return;
+    }
+    if (
+      painting &&
+      (action === "replay-picture" || /^answer-[0-4]$/.test(action))
+    ) {
+      exploringUntil = Date.now() + 20_000;
+      if (action === "replay-picture") painting.replay();
+      else painting.answer(Number(action.slice(7)));
+      return;
+    }
+  }
   if (action === "memory" && (isHome() || shelved)) {
     openMemory();
     return;
   }
   if (action === "home") {
+    stopConversation();
+    exploringUntil = 0;
     findPlan?.cancel();
     findPlan = undefined;
     feedPlan?.cancel();
@@ -340,7 +513,7 @@ async function act(action: string) {
     app.querySelectorAll("button").forEach((b) => {
       b.disabled = true;
     });
-    if (action === "play") {
+    if (action === "play" || action === "breakfast") {
       shelved = false;
       paused = false;
       if (isHome()) p.scene = "wake";
@@ -394,12 +567,25 @@ app.addEventListener("click", (event) => {
   if (action) void act(action);
 });
 
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    !dialog.open &&
+    app.classList.contains("welcome")
+  )
+    void act("menu");
+});
+
 async function start() {
   p = await load();
-  failure = !!p.pending;
+  p.scene = "home";
+  failure = false;
   render([], false);
+  if (app.classList.contains("welcome"))
+    speakRoom("¡Hola! Soy Pipo. Tócame o usa el micrófono para jugar.", p.muted, "room-hello");
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+      stopConversation();
       stopMotion();
       stopHints();
       silence();
@@ -417,6 +603,7 @@ async function start() {
     }
     if (
       !closeMemory &&
+      !(app.classList.contains("welcome") && Date.now() < exploringUntil) &&
       (shelved ||
         isHome() ||
         paused ||

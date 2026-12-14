@@ -21,45 +21,91 @@ export function silence() {
   document.body.classList.remove("talk");
 }
 
-// The only fallback input is the same catalog entry, never text from the DOM.
-function browserVoice(key: Clip, done: () => void, wordOnly = false) {
+function speechParts(line: string, wordOnly: boolean) {
+  return line
+    .split(/(\[[^\]]+\])/)
+    .filter((s) => /\p{L}/u.test(s) && (!wordOnly || s.startsWith("[")))
+    .map((part) =>
+      part.startsWith("[")
+        ? { text: part.slice(1, -1), lang: "en-US" }
+        : { text: part, lang: "es-MX" },
+    );
+}
+
+function pickVoice(voices: SpeechSynthesisVoice[], lang: string) {
+  const prefix = lang.slice(0, 2).toLowerCase();
+  const preferred =
+    prefix === "es"
+      ? ["dalia", "sabina", "paulina", "mia", "google español de estados unidos", "google español"]
+      : ["aria", "jenny", "samantha", "google us english", "zira"];
+  const matching = voices.filter((v) =>
+    v.lang.toLowerCase().replace("_", "-").startsWith(prefix),
+  );
+  for (const name of preferred) {
+    const found = matching.find((v) => v.name.toLowerCase().includes(name));
+    if (found) return found;
+  }
+  return (
+    matching.find(
+      (v) => v.lang.toLowerCase().replace("_", "-") === lang.toLowerCase(),
+    ) ??
+    matching[0] ??
+    null
+  );
+}
+
+function browserVoice(
+  line: string,
+  done: () => void,
+  wordOnly = false,
+  failed = done,
+) {
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance)
-    return done();
+    return failed();
   const synth = window.speechSynthesis;
-  const voices = synth.getVoices();
+  let timer = 0;
+  let waitTimer = 0;
+  let active = true;
   const stop = () => {
+    active = false;
     clearTimeout(timer);
+    clearTimeout(waitTimer);
+    synth.removeEventListener?.("voiceschanged", run);
     synth.cancel();
   };
-  const finish = () => {
+  const complete = (callback: () => void) => {
     if (cancel !== stop) return;
     cancel = undefined;
     stop();
-    done();
+    callback();
   };
-  const timer = window.setTimeout(finish, 15000);
+  const run = () => {
+    if (!active || cancel !== stop) return;
+    clearTimeout(waitTimer);
+    synth.removeEventListener?.("voiceschanged", run);
+    const voices = synth.getVoices();
+    const parts = speechParts(line, wordOnly);
+    for (const [i, part] of parts.entries()) {
+      const speech = new SpeechSynthesisUtterance(part.text);
+      speech.lang = part.lang;
+      speech.voice = pickVoice(voices, part.lang);
+      speech.rate = part.lang === "en-US" ? 0.85 : 0.92;
+      speech.pitch = 1.22;
+      speech.onstart = () => {
+        if (cancel === stop) document.body.classList.add("talk");
+      };
+      if (i === parts.length - 1) speech.onend = () => complete(done);
+      speech.onerror = () => complete(failed);
+      synth.speak(speech);
+    }
+  };
+  timer = window.setTimeout(() => complete(failed), 15000);
   cancel = stop;
-  const parts = lines[key]
-    .split(/(\[[^\]]+\])/)
-    .filter((s) => /\p{L}/u.test(s) && (!wordOnly || s.startsWith("[")));
-  for (const [i, part] of parts.entries()) {
-    const english = part.startsWith("[");
-    const speech = new SpeechSynthesisUtterance(
-      english ? part.slice(1, -1) : part,
-    );
-    speech.lang = english ? "en-US" : "es-MX";
-    speech.voice =
-      voices.find((v) => v.lang === speech.lang) ??
-      voices.find((v) => v.lang.startsWith(speech.lang.slice(0, 2))) ??
-      null;
-    speech.rate = 0.86;
-    speech.pitch = 1.14;
-    speech.onstart = () => {
-      if (cancel === stop) document.body.classList.add("talk");
-    };
-    if (i === parts.length - 1) speech.onend = finish;
-    speech.onerror = finish;
-    synth.speak(speech);
+  if (synth.getVoices().length > 0) {
+    run();
+  } else {
+    synth.addEventListener?.("voiceschanged", run);
+    waitTimer = window.setTimeout(run, 350);
   }
 }
 
@@ -67,14 +113,191 @@ export function sayFood(word: Food, english: boolean, muted: boolean) {
   say([english ? `discover-${word}` : word], muted, english);
 }
 
-export function say(keys: readonly Clip[], muted: boolean, wordOnly = false) {
+export function say(
+  keys: readonly Clip[],
+  muted: boolean,
+  wordOnly = false,
+  onDone?: () => void,
+) {
+  playQueue(keys, muted, wordOnly, onDone);
+}
+
+export type RoomSpeechSpec = {
+  template: "favorite" | "paint" | "count" | "like" | "wonder" | "retry" | "finish";
+  item?: string;
+  color?: string;
+  count?: number;
+  style?: "playful" | "curious" | "gentle";
+  animal?: boolean;
+  excluded?: boolean;
+  from_step?: "intro" | "item" | "color" | "count" | "yes" | "no" | "spoken";
+  en_word?: string;
+};
+
+const pollyCache = new Map<string, string>();
+
+function playAudioUrl(
+  src: string,
+  onDone?: () => void,
+  onFail?: () => void,
+  format?: string[],
+) {
+  const stop = () => {
+    clearTimeout(timer);
+    clip.unload();
+  };
+  const finish = (failed: boolean) => {
+    if (cancel !== stop) return;
+    cancel = undefined;
+    stop();
+    document.body.classList.remove("talk");
+    if (failed && onFail) onFail();
+    else onDone?.();
+  };
+  const clip = new Howl({
+    src: [src],
+    format,
+    preload: false,
+    onplay: () => {
+      if (cancel !== stop) return;
+      clearTimeout(timer);
+      document.body.classList.add("talk");
+    },
+    onend: () => finish(false),
+    onloaderror: () => finish(true),
+    onplayerror: () => finish(true),
+  });
+  const timer = window.setTimeout(() => finish(true), 12000);
+  cancel = stop;
+  clip.load();
+  clip.play();
+}
+
+function playRoomClip(id: string, onDone?: () => void, onFail?: () => void) {
+  const src = files[`./clips/${id}.mp3`];
+  if (!src) {
+    (onFail ?? onDone)?.();
+    return;
+  }
+  playAudioUrl(src, onDone, onFail);
+}
+
+export function speakRoom(
+  line: string,
+  muted: boolean,
+  fallback?: string,
+  onDone?: () => void,
+  spec?: RoomSpeechSpec,
+) {
   silence();
-  if (muted || document.hidden) return;
+  if (muted || document.hidden) {
+    if (onDone) queueMicrotask(onDone);
+    return;
+  }
+  const fallbackVoice = () => {
+    browserVoice(
+      line,
+      () => {
+        document.body.classList.remove("talk");
+        onDone?.();
+      },
+      false,
+      () => {
+        document.body.classList.remove("talk");
+        if (fallback && files[`./clips/${fallback}.mp3`]) {
+          playRoomClip(fallback, onDone);
+        } else {
+          onDone?.();
+        }
+      },
+    );
+  };
+
+  if (!spec) {
+    fallbackVoice();
+    return;
+  }
+
+  const key = JSON.stringify(spec);
+  const cached = pollyCache.get(key);
+  if (cached) {
+    playAudioUrl(cached, onDone, fallbackVoice, ["mp3"]);
+    return;
+  }
+
+  const controller = new AbortController();
+  const abortTimer = window.setTimeout(() => controller.abort(), 4500);
+  const stopFetch = () => {
+    clearTimeout(abortTimer);
+    controller.abort();
+  };
+  cancel = stopFetch;
+
+  void fetch("/v1/room/speech", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: key,
+    signal: controller.signal,
+  })
+    .then(async (res) => {
+      clearTimeout(abortTimer);
+      if (cancel !== stopFetch) return;
+      if (!res.ok) {
+        cancel = undefined;
+        fallbackVoice();
+        return;
+      }
+      const blob = await res.blob();
+      if (cancel !== stopFetch) return;
+      const url = URL.createObjectURL(blob);
+      pollyCache.set(key, url);
+      cancel = undefined;
+      playAudioUrl(url, onDone, fallbackVoice, ["mp3"]);
+    })
+    .catch(() => {
+      clearTimeout(abortTimer);
+      if (cancel !== stopFetch) return;
+      cancel = undefined;
+      fallbackVoice();
+    });
+}
+
+function playQueue(
+  keys: readonly Clip[],
+  muted: boolean,
+  wordOnly: boolean,
+  onDone?: () => void,
+) {
+  silence();
+  if (muted || document.hidden) {
+    if (onDone) queueMicrotask(onDone);
+    return;
+  }
   let position = 0;
   function next() {
     document.body.classList.remove("talk");
-    if (position >= keys.length || document.hidden) return;
+    if (position >= keys.length || document.hidden) {
+      onDone?.();
+      return;
+    }
     const key = keys[position++];
+    const line = lines[key];
+    const voices = window.speechSynthesis?.getVoices() ?? [];
+    // Prefer the browser when it has a voice for every language in this line.
+    if (
+      speechParts(line, wordOnly).every(({ lang }) =>
+        voices.some((voice) =>
+          voice.lang.toLowerCase().startsWith(lang.slice(0, 2)),
+        ),
+      )
+    ) {
+      return browserVoice(line, next, wordOnly, () => recorded(key, true));
+    }
+    recorded(key, false);
+  }
+  function recorded(key: Clip, triedBrowser: boolean) {
+    const fallback = () =>
+      triedBrowser ? next() : browserVoice(lines[key], next, wordOnly);
     const src = files[`./clips/${key}.mp3`];
     const track = timing[key];
     const offset = track.words.at(-1);
@@ -91,9 +314,8 @@ export function say(keys: readonly Clip[], muted: boolean, wordOnly = false) {
             ],
           }
         : undefined;
-    if (!src || manifest[key]?.line !== lines[key])
-      return browserVoice(key, next, wordOnly);
-    if (wordOnly && !sprite) return browserVoice(key, next, true);
+    if (!src || manifest[key]?.line !== lines[key]) return fallback();
+    if (wordOnly && !sprite) return fallback();
 
     let endPerformance: (() => void) | undefined;
     const stop = () => {
@@ -101,12 +323,12 @@ export function say(keys: readonly Clip[], muted: boolean, wordOnly = false) {
       endPerformance?.();
       clip.unload();
     };
-    const finish = (fallback: boolean) => {
+    const finish = (useFallback: boolean) => {
       // A late load, error or end from an old scene must not start more speech.
       if (cancel !== stop) return;
       cancel = undefined;
       stop();
-      if (fallback) browserVoice(key, next, wordOnly);
+      if (useFallback) fallback();
       else next();
     };
     const clip = new Howl({

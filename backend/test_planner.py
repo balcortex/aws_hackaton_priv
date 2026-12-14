@@ -87,3 +87,42 @@ def test_memory_pair_cap_and_strict_selection(model):
             "output": {"message": {"content": [{"text": raw}]}},
         }
         assert client.post(url, json=eligible).json() == result
+
+
+def test_room_generation(model, monkeypatch):
+    client = TestClient(app)
+    path = "/v1/room/question"
+    request = {"kinds": ["animal", "wonder"], "animals": ["dog", "cat", "elephant"],
+               "fruits": ["apple", "banana", "grape"], "colors": ["pink", "blue", "red"]}
+    fallback = {"action": "fallback"}
+    for invalid in [{"name": "fixture"}, {"animals": ["cat","dog","private"]},
+                    {"colors": ["pink","pink","pink"]}]:
+        assert client.post(path, json={**request, **invalid}).status_code == 422
+    model.converse.assert_not_called()
+    valid = {
+        "kind": "wonder", "item": "elephant", "color": "pink", "count": 4,
+        "motion": "hop", "mood": "surprised", "style": "playful",
+    }
+    for raw, expected in [
+        (valid, valid),
+        ({**valid, "item": "apple"}, fallback),
+        ({**valid, "item": "rabbit"}, fallback),
+        ({**valid, "kind": "like"}, fallback),
+        ({**valid, "color": "green"}, fallback),
+        ({**valid, "count": 6}, fallback),
+        ({**valid, "mood": "angry"}, fallback),
+        ({**valid, "style": "sarcastic"}, fallback),
+        ({**valid, "line": "Untrusted text"}, fallback),
+    ]:
+        model.converse.return_value = {
+            "stopReason": "end_turn",
+            "output": {"message": {"content": [{"text": json.dumps(raw)}]}},
+        }
+        assert client.post(path, json=request).json() == expected
+    payload = json.loads(model.converse.call_args.kwargs["messages"][0]["content"][0]["text"])
+    assert payload == request
+    model.converse.side_effect = ReadTimeoutError(endpoint_url="fixture")
+    assert client.post(path, json=request).json() == fallback
+    monkeypatch.setattr(planner, "MAX_CALLS", 10)
+    assert client.post(path, json=request).json() == fallback
+    assert model.converse.call_count == 10

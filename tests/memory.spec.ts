@@ -9,6 +9,8 @@ test("Memorama can be matched and replayed with pictures alone", async ({
     Math.random = () => 0.999;
   });
   await page.goto("/");
+  await page.locator(".welcome .pet").waitFor();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Silenciar" }).click();
   await page.getByRole("button", { name: "Memorama" }).click();
   const cards = page.locator(".memory-card");
@@ -27,18 +29,26 @@ test("Memorama can be matched and replayed with pictures alone", async ({
   await again.click();
   await expect(page.locator(".memory-card.revealed")).toHaveCount(0);
   await page.getByRole("button", { name: "Inicio" }).click();
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Memorama" })).toBeVisible();
 });
 
 test("eligible progress can unlock three pairs and English playback", async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window.speechSynthesis, "getVoices", {
+      value: () => [],
+    });
+  });
   await page.route("**/v1/episodes/memory-plan", (route) =>
     route.fulfill({ json: { pairs: 3 } }),
   );
   await page.goto("/");
+  await page.locator(".welcome .pet").waitFor();
+  await page.keyboard.press("Escape");
   for (const id of [
-    "play",
+    "breakfast",
     "tray",
     "apple",
     "banana",
@@ -49,6 +59,7 @@ test("eligible progress can unlock three pairs and English playback", async ({
     await page.locator(`[data-action="${id}"]`).first().click();
   }
   await page.getByRole("button", { name: "Inicio" }).click();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Memorama" }).click();
   const cards = page.locator(".memory-card");
   await expect(cards).toHaveCount(6);
@@ -60,6 +71,9 @@ test("eligible progress can unlock three pairs and English playback", async ({
   await expect(cards.nth(1)).toHaveAttribute("lang", "en-US");
   await expect(page.locator("body")).toHaveClass(/talk/);
   await page.getByRole("button", { name: "Inicio" }).click();
+  await page.keyboard.press("Escape");
   await expect(page.locator("body")).not.toHaveClass(/talk/);
-  await expect(page.getByRole("button", { name: "Continuar" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Continuar el desayuno" }),
+  ).toBeVisible();
 });

@@ -2,14 +2,26 @@
 
 Pipo teaches the word *apple* twice in the first minute of play. First he names it while the picture lights up. Later he asks the child to find it. His ears still lift on the English word, but both pictures stay equally visible until a learning hint is due.
 
-| [Birthday greeting](apps/game/clips/wake.mp3) | [Teaching](apps/game/clips/discover-apple.mp3) | [Find It](apps/game/clips/find-apple.mp3) |
+| [Breakfast invitation](apps/game/clips/wake.mp3) | [Teaching](apps/game/clips/discover-apple.mp3) | [Find It](apps/game/clips/find-apple.mp3) |
 | --- | --- | --- |
-| ![Pipo raises his eyebrows below a birthday cake](docs/voice/surprised.png) | ![Pipo names the apple while its picture lights up](docs/voice/teaching.png) | ![A magnifying glass appears over two equally presented options](docs/voice/curious.png) |
+| ![Pipo shows a breakfast tray and invites the child to tap it](docs/voice/surprised.png) | ![Pipo names the apple while its picture lights up](docs/voice/teaching.png) | ![A magnifying glass appears over two equally presented options](docs/voice/curious.png) |
 | Surprise, then a pause | A short pause before the English model | A question with no visual answer cue |
 
-These are captures from the playable prototype at 390 × 844 CSS pixels. Select a column heading to hear that scene. To reproduce it, [run the game](README.md#run-locally), tap the play triangle, select the tray and tap the apple, banana and milk in turn.
+These are captures from the playable prototype at 390 × 844 CSS pixels. Select a column heading to hear that scene. To reproduce it, [run the game](README.md#run-locally), tap the background to reveal the covered tray on the rug, tap the tray, then select the tray in the kitchen and tap the apple, banana and milk in turn.
 
 ## Playing before reading
+
+Only Pipo and the room are visible on arrival. He hops and attempts to say “¡Hola! ¿Te gustan los animales? Tócame para jugar.” Browsers can block speech until a gesture. Tap Pipo for the first favorite-animal question. Tap the background or press Escape for the activity menu, sound toggle and Family gate. No microphone is used.
+
+### Live room prompts in the private preview
+
+Every tap on Pipo replaces the current dialogue. The [room catalog](apps/game/room-questions.json) supplies 12 animals, 11 fruits, 8 colors and six conversation types. For example, Pipo can ask “¿Has visto elefantes rosas?” and respond to either thumb before counting. Declining a fruit brings up two alternatives. Picture choices are temporary. Tap the featured image to replay its line. The final result clears after ten seconds.
+
+The browser rotates candidate IDs in memory, starting a fresh rotation on reload. Nova Lite selects a question type, subject, color and movement from those candidates. The server and browser validate the selection independently. Neither answers nor speech leave the device for Bedrock. The browser composes Spanish guidance and explicit English words from local templates. New lines rely on the device's speech voices. A few existing prompts and nouns have recorded fallbacks. Without speech, picture choices still work. The expanded vocabulary and combinations need human review before public release.
+
+One planning request runs per tap on Pipo, even with sound muted. The local chooser takes over for offline planning, invalid output, exhausted allowance or a 1.8-second timeout. A new conversation cancels the previous one. Try the [private preview](README.md#run-locally) with sound or motion off.
+
+The [Canvas renderer](apps/emoji.ts) samples the device emoji and recolors similar pixels while retaining shading. Appearance and detail preservation vary by platform. Each copy hops for 480 ms or sways for 550 ms, staggered by 140 ms. Reduced motion keeps the copies still. Pipo's existing voice settings, mouth animation and recordings are unchanged.
 
 Memorama pairs the same illustration across a Spanish column and an English column. Tap a covered card to see the picture and hear its word. Spanish uses the approved food-name recording. English plays the final vocabulary word from the matching discovery recording, using its Polly timing track. The browser can speak the approved word if that recording fails. The illustrations, checkmarks and replay icon also support a full silent round.
 
@@ -19,7 +31,7 @@ In Feed Me, the child's picture choice determines the first food. The planner ca
 
 ![Pipo shows an apple to match in a silent practice round](docs/voice/picture-match.png)
 
-The [picture prompts](apps/game/cues.ts) let children follow the story without reading. A cake introduces Pipo's birthday. A hand demonstrates how to tap the tray, the new food or the next action. The two breakfast paths and three gifts are open choices. The arrow skips spoken practice, and the house takes the child and the new toy home.
+The [picture prompts](apps/game/cues.ts) let children follow each activity without reading. Pipo points the child toward the breakfast tray with a direct spoken instruction. A hand demonstrates how to tap the tray, the new food or the next action. The two breakfast paths and three gifts are open choices. The arrow skips spoken practice, and the house takes the child and the new toy home.
 
 During independent listening, a magnifying glass means “find” and a plate means “feed.” Muting or reaching the first timed hint shows the matching picture. The trial stays assisted even after unmuting. The replay button repeats the illustration when muted. The existing voice and word timing remain available. Adults can opt into visible captions under **Familia → Mostrar subtítulos**. The preference stays on the device.
 
@@ -27,7 +39,7 @@ During independent listening, a magnifying glass means “find” and a plate me
 
 | Companion | Role and visual identity | Recorded voice | Current scope |
 | --- | --- | --- | --- |
-| [Pipo](samples/pipo.mp3) | Puppy in a teal scarf. The Birthday Party introduces food, household objects and toys. | Mia, Mexican Spanish. Base pitch +37%, rate 95%, vocal tract length −10%. | Playable in Pipo's Breakfast. Layered SVG, eight profiles and 42 timed clips. |
+| [Pipo](samples/pipo.mp3) | Puppy in a teal scarf who explores food, household objects and toys. | Mia, Mexican Spanish. Base pitch +37%, rate 95%, vocal tract length −10%. | Playable in the room, Breakfast and Memorama. Layered SVG, eight profiles and 57 timed clips. |
 | [Luna](samples/luna.mp3) | Bunny with a folded ear and yellow overalls. The Missing Rainbow will introduce colors, shapes and plants. | Lupe, US Spanish. Pitch +5%, rate 90%, default timbre. | Bilingual audition only. Ear flick, nose twitch, hop and marimba theme are planned. |
 | [Momo](samples/momo.mp3) | Bear in The Forest Picnic. Planned vocabulary covers animals, nature and emotions. | Enrique, Spanish from Spain. Pitch −5%, rate 88%, default timbre. | Bilingual audition only. Belly rub, stretch, soft clap and acoustic guitar theme are planned. |
 
@@ -50,7 +62,7 @@ All three auditions use the same food words. Each companion keeps one voice acro
 | --- | --- | --- |
 | Arrival | Pipo bends, hops, lands and settles. Ears and scarf follow the movement. | A [GSAP timeline](apps/game/motion.ts) scales around the feet at (180, 314) in the 360 × 330 drawing. The hop rises 25 drawing units on arrival and 33 after a gift. |
 | Waiting | Pipo breathes, blinks and occasionally wags his tail. | The scarf and belly share a 3.4-second cycle. Two quick wags lead into a rest. On the home screen the head follows the waving paw. |
-| Toy | Pipo turns toward the toy, follows its bounce and looks back. | The tilt follows the toy's side of the screen. Its lift scales with its rendered width. The hit area stays in place. |
+| Toy | On each tap the toy bounces, wiggles, or spins. Pipo follows it and smiles. | Choose locally from the two gestures that differ from the previous tap. Scale the lift to the toy's width and keep its hit area in place. |
 | Teaching | English speech lifts Pipo's ears. He glances down at the single picture. | Only discovery and repetition have a downward gaze cue. All answers enter together in scored trials. |
 | Choosing | Pipo looks toward the tapped object. A match produces a nod, a smile and six colorful shapes. | Pupil and neck motion start after a tap. A miss gets a smaller lift without confetti. |
 | Feeding | Fruit arcs to the muzzle, shrinks and disappears as Pipo chews twice. A milk carton pivots around the end of its striped straw. | Screen coordinates come from the SVG head matrix and the selected picture. The straw mirrors when the milk starts on the left. |
@@ -68,7 +80,7 @@ The links play actual game assets. Pitch is a relative adjustment to Mia. Rate i
 | --- | ---: | ---: | --- | --- |
 | [Normal](apps/game/clips/hello.mp3) | +37% | 95% | Greetings and object names. Base delivery. | Resting head tilt, blink and tail wag. |
 | [Happy](apps/game/clips/finish.mp3) | +40% | 105% | `success`, `gift`, `finish`. Moderate emphasis on the opening exclamation. | Head lifts, tail wags faster, ears lift on the first word. |
-| [Surprised](apps/game/clips/wake.mp3) | +45% | 110% | `wake`. A 320 ms break separates the birthday announcement from the invitation. | Raised brows and both ears lifted. |
+| [Surprised](apps/game/clips/wake.mp3) | +45% | 110% | `wake`. A 320 ms break separates the breakfast invitation from the tap instruction. | Raised brows and both ears lifted. |
 | [Curious](apps/game/clips/find-banana.mp3) | +39% | 90% | Find and Feed questions in both language modes. A 140 ms break precedes the noun. | Tilted head and one raised ear. Both respond to English. |
 | [Sleepy](apps/game/clips/rest.mp3) | +30% | 75% | `rest`. Soft delivery when a play limit is reached. | Lowered head, sleepy eyes and a slower tail. |
 | [Mysterious](apps/game/clips/branch.mp3) | +37% | 85% | `branch`. Only the opening exclamation is whispered. The choice is spoken clearly. | A small lean toward the child and lowered brows. |

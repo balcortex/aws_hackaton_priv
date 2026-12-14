@@ -5,9 +5,11 @@ async function choose(page: Page, id: string) {
 }
 async function reachMilk(page: Page) {
   await page.goto("/");
+  await page.locator(".welcome .pet").waitFor();
+  await page.keyboard.press("Escape");
   for (const id of [
     "sound",
-    "play",
+    "breakfast",
     "tray",
     "apple",
     "banana",
@@ -25,10 +27,12 @@ test("Pipo follows a tapped toy and releases it when play starts", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.locator(".welcome .pet").waitFor();
+  await page.keyboard.press("Escape");
   await choose(page, "ball");
   await expect(page.locator(".tracking")).toHaveCount(1);
   await choose(page, "ball");
-  await choose(page, "play");
+  await choose(page, "breakfast");
   await expect(page.locator(".wake .resting-paw")).toBeVisible();
   await expect(page.locator(".tracking,.burst")).toHaveCount(0);
   await expect(page.locator(".paw")).toBeHidden();

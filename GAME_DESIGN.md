@@ -4,11 +4,13 @@
 
 A child taps an animal to enter a story or taps a familiar object to play. The animals share one home and one vocabulary history per child. Each pet has a different personality, setting and theme. The home remembers gifts, clothing and story souvenirs.
 
+Pipo greets the child in an uncluttered room. Tap him to begin, skip or change conversations. He asks about favorite animals and fruits, offers yes/no picture questions about food and imaginary animals, and invites painting and counting. Each opening type gets a turn before cycling. The child can tap a featured picture to replay its line. Preference taps do not create learning evidence. Tap the background or press Escape to show or hide sound, Familia, breakfast, the toy and Memorama.
+
 Pet care is voluntary. Feed a pet, play with a toy, try on an accessory, or help a friend settle down for a nap. A pet never becomes distressed because a child left. Let children revisit any completed episode.
 
 ## Pipo's Breakfast
 
-The first morning of Pipo's birthday introduces **apple**, **banana** and **milk**. Prioritize one interaction at a time. The following is a proposed playable script outline. Store the actual Spanish lines and English inserts as reviewed content with matching recorded or synthesized clips.
+Preparing a snack with Pipo introduces **apple**, **banana** and **milk**. Prioritize one interaction at a time. Store the Spanish lines and English inserts as reviewed content with matching recorded or synthesized clips.
 
 | Beat | What the child sees and does | What the engine records |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ The first column identifies the planned story collection. Episode titles after b
 
 | Companion and adventure | Episode 1 | Episode 2 | Episode 3 |
 | --- | --- | --- | --- |
-| Pipo the puppy · The Birthday Party | Pipo's Breakfast | Bake the Cake | Decorate for Friends |
+| Pipo the puppy · At Home | Pipo's Breakfast | Help in the Kitchen | Play with Toys |
 | Luna the bunny · The Missing Rainbow | Find the Colors | Sort the Garden | Paint the Rainbow |
 | Momo the bear · The Forest Picnic | Pack the Basket | Follow the Footprints | Share the Picnic |
 

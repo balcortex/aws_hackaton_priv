@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/room/question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Room Question */
+        post: operations["room_question_v1_room_question_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/attempts": {
         parameters: {
             query?: never;
@@ -186,6 +203,31 @@ export interface components {
              * @enum {string}
              */
             state: "introduced" | "recognized" | "understood" | "mastered";
+        };
+        /** RoomRequest */
+        RoomRequest: {
+            /** Kinds */
+            kinds: string[];
+            /** Animals */
+            animals: string[];
+            /** Fruits */
+            fruits: string[];
+            /** Colors */
+            colors: string[];
+        };
+        /** RoomSelection */
+        RoomSelection: {
+            /** Kind */
+            kind: string;
+            /** Item */
+            item: string;
+            /** Color */
+            color: string;
+            /**
+             * Motion
+             * @enum {string}
+             */
+            motion: "hop" | "sway";
         };
         /** Selection */
         Selection: {
@@ -339,6 +381,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MemorySelection"] | components["schemas"]["Fallback"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    room_question_v1_room_question_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoomRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoomSelection"] | components["schemas"]["Fallback"];
                 };
             };
             /** @description Validation Error */
