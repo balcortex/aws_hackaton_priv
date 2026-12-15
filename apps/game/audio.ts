@@ -214,6 +214,10 @@ export function speakRoom(
   };
 
   if (!spec) {
+    if (fallback && files[`./clips/${fallback}.mp3`]) {
+      playRoomClip(fallback, onDone, fallbackVoice);
+      return;
+    }
     fallbackVoice();
     return;
   }
