@@ -95,7 +95,8 @@ export function valid(pool: Pool, data: unknown): data is Turn {
 }
 export async function select(pool: Pool, signal: AbortSignal): Promise<Turn> {
   try {
-    const response = await fetch("/v1/room/question", {
+    const apiBase = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+    const response = await fetch(`${apiBase}/v1/room/question`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(pool),

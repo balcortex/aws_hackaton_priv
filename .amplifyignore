@@ -1,0 +1,9 @@
+assets/
+backend/
+infra/
+tests/
+.venv/
+.venv-lan/
+*.mp4
+*.webm
+*.pptx

@@ -1,14 +1,14 @@
 # Pipalo
 
-**Live demo (HTTPS):** https://d356rwb102czda.cloudfront.net
+**Live demo (HTTPS):** https://pipalo.amplify.app
 
 Pipalo is a portrait browser game for Spanish-speaking preschoolers (ages 3–5) learning their first English words with Pipo the puppy. Opening the app goes straight to Pipo in his room — no reading or menus required.
 
 **What works right now:**
 - **Direct interactive Pipo room:** Tap Pipo (or turn on the microphone) to explore **23 original flat cartoon SVG animals and fruits**, **8 paintable colors**, **written numerals `1–5`**, and **animated nodding/shaking Pipo Sí/No faces**.
 - **Amazon Bedrock (`amazon.nova-lite-v1:0`) as Dialogue & Mood Director:** On each round (`/v1/room/question`), Nova Lite chooses `{kind, item, color, count, motion, mood, style}` strictly validated by Pydantic against the reviewed catalog — never sending raw model prose to the child. Local deterministic fallback keeps gameplay working without AWS credentials.
-- **Explicit bilingual teaching & English-only celebrations:** Pipo teaches *"Azul en inglés se dice blue"*, *"Cinco en inglés se dice five"*, etc. Touch and Spanish speech always work warmly; speaking an **English word** out loud unlocks one of **5 full-screen celebrations** (rainbow confetti, fireworks, bubbles, hearts/music, golden star shower) with energetic Pipo dance choreography.
-- **Continuous turn-gated hands-free voice:** Optional tap-to-talk / hands-free speech recognition (`es-MX` + English words + phonetic aliases) that automatically mutes with a slashed-mic icon whenever Pipo speaks and re-opens afterward. Zero audio or transcripts are stored.
+- **Explicit bilingual teaching & English-only celebrations:** Pipo teaches *"Azul en inglés se dice blue"*, *"Cinco en inglés se dice five"*, etc. Touch and Spanish speech always work warmly; speaking an **English word** out loud unlocks one of **5 full-screen celebrations** (rainbow confetti, fireworks, bubbles, hearts/music, golden star shower) with a pre-reader picture medallion (zero text), corner bursts, Web Audio victory fanfares, and energetic Pipo dance choreography.
+- **Continuous turn-gated hands-free voice:** Optional hands-free speech recognition (`es-MX` + English words + phonetic aliases) that pauses with a slashed-mic icon while Pipo speaks — encouraging children to listen to full instructions before answering — and re-opens automatically. Zero audio or transcripts are stored.
 - **Amazon Polly narration & lip-sync:** 80+ pre-generated bilingual Polly clips (including all 23 room nouns, 8 colors, `1–5`, and greeting) with Polly speech-mark viseme timelines (`apps/game/clips/timing.json`).
 - **Local guest progress:** Stored in IndexedDB on the device; zero cloud persistence for guest profiles. See [AI safety](AI_SAFETY.md), [AWS setup](AWS_SETUP.md), and [the roadmap](ROADMAP.md).
 

@@ -233,7 +233,8 @@ export function speakRoom(
   };
   cancel = stopFetch;
 
-  void fetch("/v1/room/speech", {
+  const apiBase = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+  void fetch(`${apiBase}/v1/room/speech`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: key,

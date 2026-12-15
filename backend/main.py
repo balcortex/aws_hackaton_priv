@@ -4,12 +4,20 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 from pydantic import BaseModel, ConfigDict, Field
 from .planner import router as planner_router
 from .room_speech import router as speech_router
 
 app = FastAPI(title="Pipalo breakfast", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)?amplify\.app$",
+    allow_origins=["https://d356rwb102czda.cloudfront.net"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 app.include_router(planner_router)
 app.include_router(speech_router)
 handler = Mangum(app, lifespan="off")
